@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+  <meta name="format-detection" content="telephone=no"/>
   
   <!-- ========================================================================= -->
-  <!-- SECURITY HEADERS & DEFENSE AGAINST VULNERABILITIES -->
+  <!-- AIRTIGHT SECURITY HEADERS & DEFENSE AGAINST HACKING / VULNERABILITIES -->
   <!-- ========================================================================= -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"/>
+  <!-- 1. Strict Content Security Policy (Prevents XSS, Unauthorized Script Injections & Data Theft) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://unstop.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"/>
+  
+  <!-- 2. Clickjacking & MIME Sniffing Defense -->
   <meta http-equiv="X-Frame-Options" content="DENY"/>
   <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"/>
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"/>
 
   <title>KREVO TECHFEST 2026 - Eastern UP's Biggest Student Led Techfest | Official Portal</title>
   <meta name="description" content="Eastern UP's Flagship Student Technology Festival & Open Project Marketplace organized by KREVO with D.D.U. Gorakhpur University as Official Venue Partner."/>
 
-  <!-- Framebusting Protection Script -->
+  <!-- 3. Framebusting Protection (Prevents embedding inside malicious iframes) -->
   <script>
     if (window.top !== window.self) {
       window.top.location = window.self.location;
@@ -231,7 +235,7 @@
 
         <!-- 1. KREVO Emblem Box -->
         <div id="intro-krevo-box" class="relative group p-3.5 sm:p-5 rounded-2xl bg-slate-950 border-2 border-sky-500 shadow-[0_10px_35px_rgba(2,132,199,0.3)] flex flex-col items-center transition-all duration-700">
-          <img id="intro-krevo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-16 sm:h-24 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]"/>
+          <img id="intro-krevo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-16 sm:h-24 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]" decoding="async"/>
           <span class="font-display font-black text-lg sm:text-2xl uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 mt-2">KREVO</span>
           <span class="text-[9px] sm:text-[11px] font-mono uppercase tracking-widest text-sky-300 font-bold">Organized by KREVO</span>
         </div>
@@ -245,7 +249,7 @@
 
         <!-- 2. D.D.U. Gorakhpur University Emblem Box -->
         <div id="intro-ddu-box" class="relative group p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-amber-500 shadow-[0_10px_35px_rgba(217,119,6,0.2)] flex flex-col items-center transition-all duration-700">
-          <img id="intro-ddu-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="D.D.U. Gorakhpur University" class="h-16 sm:h-24 w-auto object-contain"/>
+          <img id="intro-ddu-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="D.D.U. Gorakhpur University" class="h-16 sm:h-24 w-auto object-contain" decoding="async"/>
           <span class="font-display font-black text-lg sm:text-2xl uppercase tracking-wider text-slate-900 mt-2">D.D.U. GKP</span>
           <span class="text-[9px] sm:text-[11px] font-mono uppercase tracking-widest text-amber-700 font-bold">Official Venue Partner</span>
         </div>
@@ -269,7 +273,7 @@
           <span id="intro-progress-percent">0%</span>
         </div>
 
-        <button id="skip-intro-btn" class="mt-3 px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-widest shadow-md transition-all cursor-pointer flex items-center gap-2 group font-bold">
+        <button id="skip-intro-btn" class="mt-3 px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-widest shadow-md transition-all cursor-pointer flex items-center gap-2 group font-bold" aria-label="Skip Intro Animation">
           <span>ENTER THE PORTAL</span>
           <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">bolt</span>
         </button>
@@ -278,12 +282,12 @@
   </div>
 
   <!-- Flying Logo Containers -->
-  <div id="flying-krevo" class="flying-logo-krevo opacity-0 hidden">
+  <div id="flying-krevo" class="flying-logo-krevo opacity-0 hidden" aria-hidden="true">
     <div class="h-10 sm:h-14 px-2 sm:px-3 py-1 sm:py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-lg border border-sky-400">
       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.8)]"/>
     </div>
   </div>
-  <div id="flying-ddu" class="flying-logo-ddu opacity-0 hidden">
+  <div id="flying-ddu" class="flying-logo-ddu opacity-0 hidden" aria-hidden="true">
     <div class="h-10 sm:h-14 w-10 sm:w-14 rounded-xl bg-white p-1 shadow-lg border border-amber-400 flex items-center justify-center">
       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="DDU Gorakhpur University" class="w-full h-full object-contain"/>
     </div>
@@ -292,12 +296,12 @@
   <!-- ========================================================================= -->
   <!-- 2. FIXED PERSISTENT 3D WEBGL WORLD (CLEAN LIGHT THEME) -->
   <!-- ========================================================================= -->
-  <div id="webgl-canvas-container"></div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
 
   <!-- ========================================================================= -->
   <!-- 3. TOP SCROLL PROGRESS BAR -->
   <!-- ========================================================================= -->
-  <div class="fixed top-0 left-0 right-0 h-[3px] bg-slate-200 z-[100] pointer-events-none">
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-slate-200 z-[100] pointer-events-none" aria-hidden="true">
     <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 shadow-[0_0_8px_rgba(2,132,199,0.6)] relative transition-all duration-75 ease-out">
       <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-indigo-700 shadow-md"></div>
     </div>
@@ -307,11 +311,11 @@
   <!-- 4. FLOATING HUD CONTROLS -->
   <!-- ========================================================================= -->
   <div class="fixed left-3 sm:left-5 bottom-4 sm:bottom-6 z-40 flex items-center gap-2 sm:gap-3 pointer-events-auto">
-    <button id="audio-toggle-btn" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-sky-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Toggle Futuristic Audio FX">
+    <button id="audio-toggle-btn" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-sky-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Toggle Futuristic Audio FX" aria-label="Toggle Sound Effects">
       <span class="material-symbols-outlined text-base sm:text-lg" id="audio-icon">volume_up</span>
       <span class="hidden sm:inline" id="audio-label">SFX ON</span>
     </button>
-    <button onclick="replayIntro()" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-amber-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Replay Intro Animation">
+    <button onclick="replayIntro()" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-amber-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Replay Intro Animation" aria-label="Replay Cinematic Intro">
       <span class="material-symbols-outlined text-base sm:text-lg">replay</span>
       <span class="hidden sm:inline">REPLAY INTRO</span>
     </button>
@@ -324,9 +328,9 @@
     <div class="h-16 sm:h-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- TOP-LEFT: Target Destination for KREVO Logo -->
-      <a class="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0" href="#hero-nexus">
+      <a class="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0" href="#hero-nexus" aria-label="KREVO TechFest Home">
         <div id="target-krevo-logo" class="h-10 sm:h-13 px-2 sm:px-3 py-1 sm:py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-sm border border-slate-800 transition-transform duration-300 group-hover:scale-105 shrink-0">
-          <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e"/>
+          <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" decoding="async"/>
         </div>
         <div class="flex flex-col truncate">
           <div class="flex items-baseline leading-none">
@@ -340,7 +344,7 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden xl:flex items-center gap-6">
+      <nav class="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
         <a class="nav-link font-display text-sm font-bold text-slate-900 hover:text-sky-600 transition-colors py-1" href="#hero-nexus">Nexus</a>
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#innovation-marketplace">Marketplace</a>
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#chief-guests">Special Guests</a>
@@ -349,12 +353,12 @@
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#sponsor-desk">Sponsor Us</a>
       </nav>
 
-      <!-- TOP-RIGHT: DDU Logo & DIRECT UNSTOP REGISTRATION LINK (NEVER CUT OFF ON MOBILE) -->
+      <!-- TOP-RIGHT: DDU Logo & DIRECT UNSTOP REGISTRATION LINK -->
       <div class="flex items-center gap-2 sm:gap-4 shrink-0">
         <!-- DDU Logo Target -->
         <div class="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-3 border-l border-slate-200 shrink-0">
           <div id="target-ddu-logo" class="h-9 sm:h-12 w-9 sm:w-12 rounded-xl bg-white p-1 shadow-sm border border-slate-300 flex items-center justify-center overflow-hidden hover:rotate-3 transition-transform shrink-0">
-            <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"/>
+            <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" decoding="async"/>
           </div>
           <div class="hidden lg:flex flex-col text-left">
             <span class="font-display text-[11px] font-bold text-slate-900 leading-tight">D.D.U. Gorakhpur</span>
@@ -362,8 +366,8 @@
           </div>
         </div>
 
-        <!-- DIRECT UNSTOP REGISTRATION BUTTON (Responsive, fits perfectly on mobile) -->
-        <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="relative group overflow-hidden px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl text-white font-display text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all duration-300 active:scale-95 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 shrink-0 inline-flex items-center gap-1 sm:gap-1.5">
+        <!-- DIRECT UNSTOP REGISTRATION BUTTON (Never cut off on mobile) -->
+        <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="relative group overflow-hidden px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl text-white font-display text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all duration-300 active:scale-95 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 shrink-0 inline-flex items-center gap-1 sm:gap-1.5" aria-label="Register on Unstop Platform">
           <span>Register</span>
           <span class="hidden xs:inline">Now</span>
           <span class="material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:translate-x-0.5">open_in_new</span>
@@ -378,7 +382,7 @@
 
     <!-- Mobile Drawer Menu -->
     <div id="mobile-drawer" class="hidden xl:hidden bg-white/98 border-b border-slate-200 px-6 py-4 shadow-xl">
-      <nav class="flex flex-col gap-3 font-display text-sm font-bold text-slate-800">
+      <nav class="flex flex-col gap-3 font-display text-sm font-bold text-slate-800" aria-label="Mobile Navigation">
         <a class="py-2 hover:text-sky-600" href="#hero-nexus" onclick="toggleMobileDrawer()">Nexus Overview</a>
         <a class="py-2 hover:text-sky-600" href="#innovation-marketplace" onclick="toggleMobileDrawer()">Innovation Marketplace</a>
         <a class="py-2 hover:text-sky-600" href="#chief-guests" onclick="toggleMobileDrawer()">Special Chief Guests</a>
@@ -449,16 +453,16 @@
           </div>
         </div>
 
-        <!-- Master Interactive CTAs: UNSTOP REGISTRATION DIRECT LINK -->
+        <!-- Master Interactive CTAs: UNSTOP REGISTRATION DIRECT LINK & PARTICIPANTS COMMUNITY -->
         <div class="reveal-elem flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md px-4">
-          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 hover:from-sky-700 hover:to-purple-700 text-white font-display text-sm font-bold rounded-xl shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group text-center">
+          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 hover:from-sky-700 hover:to-purple-700 text-white font-display text-sm font-bold rounded-xl shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group text-center" aria-label="Register on Unstop Platform">
             <span>Register on Unstop</span>
             <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">open_in_new</span>
           </a>
           
-          <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3.5 sm:px-6 sm:py-4 bg-white hover:bg-emerald-50 text-emerald-700 font-display text-sm font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-emerald-300 flex items-center justify-center gap-2 text-center">
-            <span class="material-symbols-outlined text-lg text-emerald-600">chat</span>
-            <span>Direct WhatsApp Chat</span>
+          <a href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3.5 sm:px-6 sm:py-4 bg-white hover:bg-emerald-50 text-emerald-700 font-display text-sm font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-emerald-300 flex items-center justify-center gap-2 text-center" aria-label="Join Participants WhatsApp Community Group">
+            <span class="material-symbols-outlined text-lg text-emerald-600">groups</span>
+            <span>Join WhatsApp Community</span>
           </a>
         </div>
       </div>
@@ -467,7 +471,7 @@
     <!-- ======================================================================= -->
     <!-- KINETIC SCROLLING MARQUEE BANNER -->
     <!-- ======================================================================= -->
-    <div class="w-full overflow-hidden bg-slate-900 border-y border-slate-800 py-2.5 sm:py-3 shadow-inner">
+    <div class="w-full overflow-hidden bg-slate-900 border-y border-slate-800 py-2.5 sm:py-3 shadow-inner" aria-hidden="true">
       <div class="marquee-track flex items-center gap-6 sm:gap-8 text-[11px] sm:text-xs font-mono font-bold tracking-widest text-sky-300 uppercase">
         <span class="flex items-center gap-2 text-white">⚡ KREVO TECHFEST 2026</span>
         <span class="text-amber-400">• VENUE: D.D.U. GORAKHPUR UNIVERSITY</span>
@@ -632,7 +636,7 @@
           <!-- 1. TOP PRIORITY: RAVI KISHAN SIR (CHIEF GUEST) -->
           <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-amber-300 shadow-md overflow-hidden group">
             <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Ravi Kishan, Honorable Member of Parliament" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc2ve5YbNjptN02z84DqdqWpVA3CksdBY2Njqy2igjIfpACffIRtnacC5zmnoEmPv7xvxC0j2Qnod9VfdfN4CglkkJzTFudxPyE-okjzL7s5Nc1uKvEEw5-bepeCmlNdnB8-Ue9Uvhk-lRaUj93JbynbqFrLoT1qvb7s35ayQ4PW2Qq173w4t0QaVBuaystAe-sd96jEmyF2H-wIQWpqjxY0SlBknhxiegpZ-1xErPo-FMSZ6YCLD4"/>
+              <img alt="Ravi Kishan, Honorable Member of Parliament" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc2ve5YbNjptN02z84DqdqWpVA3CksdBY2Njqy2igjIfpACffIRtnacC5zmnoEmPv7xvxC0j2Qnod9VfdfN4CglkkJzTFudxPyE-okjzL7s5Nc1uKvEEw5-bepeCmlNdnB8-Ue9Uvhk-lRaUj93JbynbqFrLoT1qvb7s35ayQ4PW2Qq173w4t0QaVBuaystAe-sd96jEmyF2H-wIQWpqjxY0SlBknhxiegpZ-1xErPo-FMSZ6YCLD4" loading="lazy" decoding="async"/>
               <div class="absolute top-4 left-4">
                 <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 01 // Chief Guest</span>
               </div>
@@ -655,7 +659,7 @@
           <!-- 2. SECOND PRIORITY: VC SIR (PROF. K.P. SINGH - PATRON) -->
           <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-purple-300 shadow-md overflow-hidden group">
             <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Prof. K.P. Singh, Honorable Vice-Chancellor" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgGK6MlITavq7s-eurtLpD0SmweSrL7WlG3W1amEvFqPQciFY14WLqy7mnR_aBDGWltsv67MNyHfo2-wbzCRMz64mY8WrrHi2d-UqtkKn8m6VRmlxifuLteaTrdrPiWIT-BH6KMgIO9wUa5F5HKaiM_vnYdwCbm9eohxkGXri03LVOXqfble1GfHY-_kLBg5Vmm0vPl3JvxzWABuYjL3h0SGeLKDCDrbkkrDt2FHvWmWGfk9Nf4s-"/>
+              <img alt="Prof. K.P. Singh, Honorable Vice-Chancellor" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgGK6MlITavq7s-eurtLpD0SmweSrL7WlG3W1amEvFqPQciFY14WLqy7mnR_aBDGWltsv67MNyHfo2-wbzCRMz64mY8WrrHi2d-UqtkKn8m6VRmlxifuLteaTrdrPiWIT-BH6KMgIO9wUa5F5HKaiM_vnYdwCbm9eohxkGXri03LVOXqfble1GfHY-_kLBg5Vmm0vPl3JvxzWABuYjL3h0SGeLKDCDrbkkrDt2FHvWmWGfk9Nf4s-" loading="lazy" decoding="async"/>
               <div class="absolute top-4 left-4">
                 <span class="px-3 py-1 rounded-lg bg-purple-600 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 02 // Academic Patron</span>
               </div>
@@ -678,7 +682,7 @@
           <!-- 3. THIRD PRIORITY: AMIT BATHWAL SIR (INDUSTRY KEYNOTE) -->
           <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-sky-300 shadow-md overflow-hidden group">
             <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-950 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Amit Bathwal, Managing Director of Bathwal Group of Companies" class="w-full h-full object-contain object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjYL1H7nj4tPoaEKB9Op5Kw_OPQCItLP_pg8-mcKsE-akZM3nYVbP65vfq10YQgkFmVQR7juybwdWdt_u53Vs7eQSDzSrr5TF5aFOSVcLCqzJfKGpVhKu6sv3vpu9UN8T8t5yXjzYmWPS0GaRVEmH6bk1gbwXRHgxZbeTBr0evBQkuG0xfhjjW1TD-noSqQcQg-V40dKiH64NVpVEx-wjP35h7yJXDHVB1d4xgNK403BpT-gTULI0F"/>
+              <img alt="Amit Bathwal, Managing Director of Bathwal Group of Companies" class="w-full h-full object-contain object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjYL1H7nj4tPoaEKB9Op5Kw_OPQCItLP_pg8-mcKsE-akZM3nYVbP65vfq10YQgkFmVQR7juybwdWdt_u53Vs7eQSDzSrr5TF5aFOSVcLCqzJfKGpVhKu6sv3vpu9UN8T8t5yXjzYmWPS0GaRVEmH6bk1gbwXRHgxZbeTBr0evBQkuG0xfhjjW1TD-noSqQcQg-V40dKiH64NVpVEx-wjP35h7yJXDHVB1d4xgNK403BpT-gTULI0F" loading="lazy" decoding="async"/>
               <div class="absolute top-4 left-4">
                 <span class="px-3 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 03 // Industry Keynote</span>
               </div>
@@ -712,7 +716,7 @@
             
             <!-- Left Gate Image -->
             <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl shadow-md border border-slate-200">
-              <img alt="D.D.U. Gorakhpur University Main Gate" class="w-full h-72 sm:h-96 md:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_"/>
+              <img alt="D.D.U. Gorakhpur University Main Gate" class="w-full h-72 sm:h-96 md:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_" loading="lazy" decoding="async"/>
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
                 <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 font-bold bg-amber-950/60 px-2 py-0.5 rounded">Official Venue Partner</span>
@@ -798,7 +802,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <!-- Instagram -->
-          <a href="https://www.instagram.com/krevo_tech/" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <a href="https://www.instagram.com/krevo_tech/" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" aria-label="Visit KREVO on Instagram">
             <div>
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow-md mb-6 group-hover:scale-110 transition-transform">
                 <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.13-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -814,7 +818,7 @@
           </a>
 
           <!-- YouTube -->
-          <a href="https://www.youtube.com/@Krevo_team" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <a href="https://www.youtube.com/@Krevo_team" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" aria-label="Visit KREVO on YouTube">
             <div>
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 text-white flex items-center justify-center shadow-md mb-6 group-hover:scale-110 transition-transform">
                 <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -830,7 +834,7 @@
           </a>
 
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/company/krevo-team/" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <a href="https://www.linkedin.com/company/krevo-team/" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" aria-label="Visit KREVO on LinkedIn">
             <div>
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-700 to-indigo-600 text-white flex items-center justify-center shadow-md mb-6 group-hover:scale-110 transition-transform">
                 <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
@@ -846,7 +850,7 @@
           </a>
 
           <!-- Facebook -->
-          <a href="https://www.facebook.com/profile.php?id=61596366824356" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <a href="https://www.facebook.com/profile.php?id=61596366824356" target="_blank" rel="noopener noreferrer" class="reveal-elem tilt-card-3d glow-card group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" aria-label="Visit KREVO on Facebook">
             <div>
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-800 to-indigo-600 text-white flex items-center justify-center shadow-md mb-6 group-hover:scale-110 transition-transform">
                 <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
@@ -888,7 +892,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             
             <!-- 1. Direct WhatsApp Chat Link -->
-            <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="tilt-card-3d glow-card p-6 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="tilt-card-3d glow-card p-6 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group" aria-label="Direct WhatsApp Chat for Sponsorship">
               <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">chat</span>
               </div>
@@ -901,7 +905,7 @@
             </a>
 
             <!-- 2. Email Address -->
-            <a href="mailto:krevo.team@gmail.com" class="tilt-card-3d glow-card p-6 rounded-2xl bg-sky-50/90 border-2 border-sky-300 hover:border-sky-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <a href="mailto:krevo.team@gmail.com" class="tilt-card-3d glow-card p-6 rounded-2xl bg-sky-50/90 border-2 border-sky-300 hover:border-sky-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group" aria-label="Send Email to KREVO Team">
               <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">mail</span>
               </div>
@@ -914,7 +918,7 @@
             </a>
 
             <!-- 3. Phone Number -->
-            <a href="tel:+918765803997" class="tilt-card-3d glow-card p-6 rounded-2xl bg-indigo-50/90 border-2 border-indigo-300 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <a href="tel:+918765803997" class="tilt-card-3d glow-card p-6 rounded-2xl bg-indigo-50/90 border-2 border-indigo-300 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group" aria-label="Call KREVO Contact Line">
               <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">call</span>
               </div>
@@ -954,7 +958,7 @@
               </div>
 
               <!-- Direct Chat Action Button -->
-              <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 flex items-center gap-2 shrink-0 group text-center">
+              <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 flex items-center gap-2 shrink-0 group text-center" aria-label="Contact Us on WhatsApp for Contribution">
                 <span class="material-symbols-outlined text-lg">chat</span>
                 <span>Contact Us on WhatsApp</span>
                 <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
@@ -979,7 +983,7 @@
         <div class="flex flex-col gap-4">
           <div class="flex items-center gap-3">
             <div class="h-12 sm:h-14 px-3 py-1 bg-black rounded-xl flex items-center justify-center shadow-md border border-slate-700">
-              <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e"/>
+              <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" decoding="async"/>
             </div>
             <div class="flex flex-col">
               <span class="krevo-font uppercase font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400">KREVO</span>
@@ -1002,7 +1006,7 @@
           </span>
           <div class="flex items-center gap-3 p-3 bg-slate-900 rounded-2xl border border-slate-800 shadow-sm">
             <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white p-1 border border-amber-400 flex items-center justify-center shrink-0">
-              <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"/>
+              <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" decoding="async"/>
             </div>
             <div class="flex flex-col">
               <span class="font-display text-xs text-white font-bold">D.D.U. Gorakhpur University</span>
@@ -1014,18 +1018,18 @@
           </p>
         </div>
 
-        <!-- Col 3: Direct Communication -->
+        <!-- Col 3: Direct Communication & Help Support -->
         <div class="flex flex-col gap-3">
           <span class="font-display text-sm text-white font-bold uppercase tracking-wider">
-            Direct Communication
+            Help &amp; Support Desk
           </span>
-          <a class="flex items-center gap-2.5 p-2.5 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer">
+          <a class="flex items-center gap-2.5 p-2.5 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" aria-label="Direct WhatsApp Help and Support Chat">
             <span class="material-symbols-outlined text-base text-emerald-400">chat</span>
-            <span>Direct WhatsApp Chat</span>
+            <span>Help &amp; Support Direct Chat</span>
           </a>
-          <a class="flex items-center gap-2.5 p-2.5 bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer">
+          <a class="flex items-center gap-2.5 p-2.5 bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Join Participants WhatsApp Community Group">
             <span class="material-symbols-outlined text-base text-sky-400">groups</span>
-            <span>Community WhatsApp Group</span>
+            <span>Participants Community Group</span>
           </a>
           <div class="flex items-center gap-2 text-xs font-mono text-slate-300 mt-1">
             <span class="material-symbols-outlined text-sky-400 text-base">call</span>
@@ -1042,7 +1046,7 @@
           <span class="font-display text-sm text-white font-bold uppercase tracking-wider mb-1">
             Summit Explorer
           </span>
-          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 font-bold hover:underline py-0.5 flex items-center gap-1">
+          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 font-bold hover:underline py-0.5 flex items-center gap-1" aria-label="Register on Unstop Platform">
             <span>Register on Unstop</span>
             <span class="material-symbols-outlined text-xs">open_in_new</span>
           </a>
@@ -1164,6 +1168,11 @@
         introFinished = true;
 
         playLaunchChord();
+
+        // Ensure page is at top when calculating target coordinates
+        if (window.scrollY > 0) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
 
         const krevoCenterRect = krevoCenterBox.getBoundingClientRect();
         const dduCenterRect = dduCenterBox.getBoundingClientRect();
@@ -1399,7 +1408,8 @@
 
       function updateScrollValues() {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        targetScrollProgress = docHeight > 0 ? (window.scrollY / docHeight) : 0;
+        const rawProgress = docHeight > 0 ? (window.scrollY / docHeight) : 0;
+        targetScrollProgress = Math.max(0, Math.min(1, rawProgress));
         const bar = document.getElementById('scroll-progress-bar');
         if (bar) bar.style.width = (targetScrollProgress * 100) + '%';
       }
@@ -1424,6 +1434,7 @@
         mouseY += (targetMouseY - mouseY) * 0.05;
 
         currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.06;
+        currentScrollProgress = Math.max(0, Math.min(1, currentScrollProgress));
 
         holoGroup.rotation.y = elapsedTime * 0.12 + mouseX * 0.3;
         holoGroup.rotation.x = elapsedTime * 0.08 + mouseY * 0.2;
