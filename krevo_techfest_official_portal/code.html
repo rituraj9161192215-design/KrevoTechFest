@@ -1,23 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
   
   <!-- ========================================================================= -->
-  <!-- COMPREHENSIVE SECURITY HEADERS & DEFENSE AGAINST VULNERABILITIES -->
+  <!-- SECURITY HEADERS & DEFENSE AGAINST VULNERABILITIES -->
   <!-- ========================================================================= -->
-  <!-- 1. Strict Content Security Policy (Prevents unauthorized script injection / XSS) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"/>
-  
-  <!-- 2. Clickjacking Defense -->
   <meta http-equiv="X-Frame-Options" content="DENY"/>
   <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"/>
 
   <title>KREVO TECHFEST 2026 - Eastern UP's Biggest Student Led Techfest | Official Portal</title>
-  <meta name="description" content="Eastern UP's Biggest Student Led Techfest organized by KREVO with D.D.U. Gorakhpur University as Official Venue Partner. Open Innovation Marketplace & Tech Summit."/>
+  <meta name="description" content="Eastern UP's Flagship Student Technology Festival & Open Project Marketplace organized by KREVO with D.D.U. Gorakhpur University as Official Venue Partner."/>
 
   <!-- Framebusting Protection Script -->
   <script>
@@ -38,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-  <!-- Tailwind Configuration for High-Contrast Modern Light Theme -->
+  <!-- Tailwind Configuration: Clean, Academic Light Palette -->
   <script>
     tailwind.config = {
       theme: {
@@ -63,18 +60,19 @@
   </script>
 
   <style>
-    /* Global Base Styling: Clean, Crisp, Modern Light Theme */
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
+    /* Global Base Styling: Clean, Crisp, Professional Light Theme */
+    html, body {
       background-color: #f8fafc;
       color: #0f172a;
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     ::-webkit-scrollbar {
-      width: 7px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #f1f5f9;
@@ -95,14 +93,27 @@
       z-index: 1;
     }
 
-    /* Modern Light Glassmorphism Surfaces */
-    .glass-surface {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(226, 232, 240, 0.95);
+    /* Breathing Animation for Guest Dignitary Cards */
+    @keyframes breathingGlow {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.08);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.012);
+        box-shadow: 0 16px 32px -4px rgba(79, 70, 229, 0.16);
+      }
     }
-    
+    .guest-breathing-card {
+      animation: breathingGlow 6s ease-in-out infinite;
+    }
+    .guest-breathing-card:nth-child(2) {
+      animation-delay: 2s;
+    }
+    .guest-breathing-card:nth-child(3) {
+      animation-delay: 4s;
+    }
+
     /* Interactive 3D Card Tilt */
     .tilt-card-3d {
       transform-style: preserve-3d;
@@ -141,7 +152,7 @@
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+      background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -180,8 +191,8 @@
     /* Staggered Scroll Reveal */
     .reveal-elem {
       opacity: 0;
-      transform: translateY(28px) scale(0.98);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-elem.is-revealed {
@@ -204,62 +215,61 @@
   <div id="cinematic-intro">
     <!-- Ambient Light Mesh Background -->
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(2,132,199,0.14)_0%,transparent_60%)] pointer-events-none"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:44px_44px] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
 
     <!-- Center Stage -->
     <div class="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl">
       <!-- High-Contrast Status Pill -->
-      <div id="intro-status-tag" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-sky-300 text-sky-800 font-mono text-xs uppercase tracking-widest mb-8 shadow-sm">
+      <div id="intro-status-tag" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-300 text-sky-800 font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-6 sm:mb-8 shadow-sm">
         <span class="w-2.5 h-2.5 rounded-full bg-sky-600 animate-ping"></span>
         <span class="font-bold">INITIALIZING KREVO TECHFEST 2026</span>
       </div>
 
       <!-- Center Logo Showcase: High Contrast Light Cards -->
-      <div class="relative flex items-center justify-center gap-6 sm:gap-10 mb-8" id="intro-logos-anchor">
-        <!-- Glowing Ambient Aura -->
+      <div class="relative flex items-center justify-center gap-4 sm:gap-8 mb-6 sm:mb-8" id="intro-logos-anchor">
         <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-r from-sky-300/30 via-indigo-200/30 to-purple-300/30 blur-3xl animate-pulse"></div>
 
-        <!-- 1. KREVO Emblem Box (High-Contrast Black Badge with Light Glow) -->
-        <div id="intro-krevo-box" class="relative group p-4 sm:p-5 rounded-2xl bg-slate-950 border-2 border-sky-500 shadow-[0_10px_35px_rgba(2,132,199,0.35)] flex flex-col items-center transition-all duration-700">
-          <img id="intro-krevo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-20 sm:h-28 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]"/>
-          <span class="font-display font-black text-xl sm:text-2xl uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 mt-2">KREVO</span>
-          <span class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-sky-300 font-bold">Organized by KREVO</span>
+        <!-- 1. KREVO Emblem Box -->
+        <div id="intro-krevo-box" class="relative group p-3.5 sm:p-5 rounded-2xl bg-slate-950 border-2 border-sky-500 shadow-[0_10px_35px_rgba(2,132,199,0.3)] flex flex-col items-center transition-all duration-700">
+          <img id="intro-krevo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-16 sm:h-24 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]"/>
+          <span class="font-display font-black text-lg sm:text-2xl uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 mt-2">KREVO</span>
+          <span class="text-[9px] sm:text-[11px] font-mono uppercase tracking-widest text-sky-300 font-bold">Organized by KREVO</span>
         </div>
 
         <!-- Center Divider Symbol -->
         <div class="flex flex-col items-center">
-          <div class="w-8 sm:w-12 h-[2px] bg-gradient-to-r from-sky-500 to-amber-500"></div>
+          <div class="w-6 sm:w-10 h-[2px] bg-gradient-to-r from-sky-500 to-amber-500"></div>
           <span class="font-mono text-xs text-slate-500 my-1 font-extrabold">X</span>
-          <div class="w-8 sm:w-12 h-[2px] bg-gradient-to-r from-sky-500 to-amber-500"></div>
+          <div class="w-6 sm:w-10 h-[2px] bg-gradient-to-r from-sky-500 to-amber-500"></div>
         </div>
 
-        <!-- 2. D.D.U. Gorakhpur University Emblem Box (Clean White Badge) -->
-        <div id="intro-ddu-box" class="relative group p-4 sm:p-5 rounded-2xl bg-white border-2 border-amber-500 shadow-[0_10px_35px_rgba(217,119,6,0.25)] flex flex-col items-center transition-all duration-700">
-          <img id="intro-ddu-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="D.D.U. Gorakhpur University" class="h-20 sm:h-28 w-auto object-contain"/>
-          <span class="font-display font-black text-xl sm:text-2xl uppercase tracking-wider text-slate-900 mt-2">D.D.U. GKP</span>
-          <span class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-amber-700 font-bold">Official Venue Partner</span>
+        <!-- 2. D.D.U. Gorakhpur University Emblem Box -->
+        <div id="intro-ddu-box" class="relative group p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-amber-500 shadow-[0_10px_35px_rgba(217,119,6,0.2)] flex flex-col items-center transition-all duration-700">
+          <img id="intro-ddu-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="D.D.U. Gorakhpur University" class="h-16 sm:h-24 w-auto object-contain"/>
+          <span class="font-display font-black text-lg sm:text-2xl uppercase tracking-wider text-slate-900 mt-2">D.D.U. GKP</span>
+          <span class="text-[9px] sm:text-[11px] font-mono uppercase tracking-widest text-amber-700 font-bold">Official Venue Partner</span>
         </div>
       </div>
 
       <!-- High-Contrast Dark Text Heading over Light Canvas -->
-      <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-slate-950 mb-3">
+      <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-slate-950 mb-3 px-2">
         EASTERN UP'S BIGGEST STUDENT LED <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600">TECHFEST</span>
       </h2>
-      <p class="font-body text-slate-700 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed font-medium">
+      <p class="font-body text-slate-700 text-xs sm:text-base max-w-2xl mb-6 sm:mb-8 leading-relaxed font-medium px-4">
         The Open Project Marketplace &amp; Tech Summit organized by <span class="text-sky-700 font-extrabold">KREVO</span> at <span class="text-amber-700 font-extrabold">D.D.U. Gorakhpur University</span>.
       </p>
 
       <!-- Progress Bar & Skip -->
-      <div class="w-full max-w-md flex flex-col items-center gap-3">
-        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden border border-slate-300 p-[1px]">
+      <div class="w-full max-w-sm sm:max-w-md flex flex-col items-center gap-3 px-4">
+        <div class="w-full h-2 sm:h-2.5 rounded-full bg-slate-200 overflow-hidden border border-slate-300 p-[1px]">
           <div id="intro-progress-fill" class="h-full w-0 bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 rounded-full transition-all duration-300 ease-out shadow-sm"></div>
         </div>
-        <div class="flex items-center justify-between w-full text-xs font-mono text-slate-600 font-bold">
+        <div class="flex items-center justify-between w-full text-[11px] sm:text-xs font-mono text-slate-600 font-bold">
           <span id="intro-progress-status">SYNCHRONIZING 3D WORLD...</span>
           <span id="intro-progress-percent">0%</span>
         </div>
 
-        <button id="skip-intro-btn" class="mt-4 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-widest shadow-md transition-all cursor-pointer flex items-center gap-2 group font-bold">
+        <button id="skip-intro-btn" class="mt-3 px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-widest shadow-md transition-all cursor-pointer flex items-center gap-2 group font-bold">
           <span>ENTER THE PORTAL</span>
           <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">bolt</span>
         </button>
@@ -267,87 +277,70 @@
     </div>
   </div>
 
-  <!-- Flying Logo Containers (Flight to Navbar) -->
+  <!-- Flying Logo Containers -->
   <div id="flying-krevo" class="flying-logo-krevo opacity-0 hidden">
-    <div class="h-12 sm:h-14 px-3 py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-lg border border-sky-400">
+    <div class="h-10 sm:h-14 px-2 sm:px-3 py-1 sm:py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-lg border border-sky-400">
       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e" alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.8)]"/>
     </div>
   </div>
   <div id="flying-ddu" class="flying-logo-ddu opacity-0 hidden">
-    <div class="h-12 sm:h-14 w-12 sm:w-14 rounded-xl bg-white p-1 shadow-lg border border-amber-400 flex items-center justify-center">
+    <div class="h-10 sm:h-14 w-10 sm:w-14 rounded-xl bg-white p-1 shadow-lg border border-amber-400 flex items-center justify-center">
       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60" alt="DDU Gorakhpur University" class="w-full h-full object-contain"/>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 2. FIXED PERSISTENT 3D WEBGL WORLD (CLEAN LIGHT COLORED PARTICLES & CORE) -->
+  <!-- 2. FIXED PERSISTENT 3D WEBGL WORLD (CLEAN LIGHT THEME) -->
   <!-- ========================================================================= -->
   <div id="webgl-canvas-container"></div>
 
   <!-- ========================================================================= -->
   <!-- 3. TOP SCROLL PROGRESS BAR -->
   <!-- ========================================================================= -->
-  <div class="fixed top-0 left-0 right-0 h-[4px] bg-slate-200 z-[100] pointer-events-none">
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-slate-200 z-[100] pointer-events-none">
     <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 shadow-[0_0_8px_rgba(2,132,199,0.6)] relative transition-all duration-75 ease-out">
-      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-indigo-700 shadow-md"></div>
+      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-indigo-700 shadow-md"></div>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 4. FLOATING HUD CONTROLS & "REGISTRATION STARTING SOON!" TOAST -->
+  <!-- 4. FLOATING HUD CONTROLS -->
   <!-- ========================================================================= -->
-  <!-- Interactive Floating Toast: ALWAYS HIGHLIGHTS "Registration Starting Soon!" -->
-  <div id="krevo-toast" class="fixed bottom-6 right-6 z-[9999] translate-y-32 opacity-0 pointer-events-none transition-all duration-400 ease-out flex items-center gap-3.5 px-6 py-4 bg-slate-950 text-white shadow-2xl rounded-2xl border-2 border-sky-400 backdrop-blur-xl">
-    <span class="flex h-3.5 w-3.5 relative shrink-0">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
-    </span>
-    <div class="flex flex-col">
-      <span id="krevo-toast-text" class="font-display text-sm font-extrabold text-white">Registration Starting Soon!</span>
-      <span class="text-xs text-slate-300 font-medium">Official notification will be broadcast on WhatsApp.</span>
-    </div>
-    <a href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer" class="ml-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold flex items-center gap-1 shadow-sm">
-      <span>Join WhatsApp</span>
-      <span class="material-symbols-outlined text-xs">arrow_forward</span>
-    </a>
-  </div>
-
-  <!-- Left Bottom Floating HUD: Audio & Replay Intro -->
-  <div class="fixed left-5 bottom-6 z-40 flex items-center gap-3 pointer-events-auto">
-    <button id="audio-toggle-btn" class="p-3 rounded-xl bg-white hover:bg-slate-50 text-sky-700 border border-slate-300 shadow-md flex items-center gap-2 text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Toggle Futuristic Audio FX">
-      <span class="material-symbols-outlined text-lg" id="audio-icon">volume_up</span>
+  <div class="fixed left-3 sm:left-5 bottom-4 sm:bottom-6 z-40 flex items-center gap-2 sm:gap-3 pointer-events-auto">
+    <button id="audio-toggle-btn" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-sky-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Toggle Futuristic Audio FX">
+      <span class="material-symbols-outlined text-base sm:text-lg" id="audio-icon">volume_up</span>
       <span class="hidden sm:inline" id="audio-label">SFX ON</span>
     </button>
-    <button onclick="replayIntro()" class="p-3 rounded-xl bg-white hover:bg-slate-50 text-amber-700 border border-slate-300 shadow-md flex items-center gap-2 text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Replay Intro Animation">
-      <span class="material-symbols-outlined text-lg">replay</span>
+    <button onclick="replayIntro()" class="p-2 sm:p-3 rounded-xl bg-white/95 hover:bg-slate-50 text-amber-700 border border-slate-300 shadow-md flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-all hover:scale-105 active:scale-95 font-bold" title="Replay Intro Animation">
+      <span class="material-symbols-outlined text-base sm:text-lg">replay</span>
       <span class="hidden sm:inline">REPLAY INTRO</span>
     </button>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. MAIN ULTRA-MODERN HEADER -->
+  <!-- 5. MAIN HEADER (RESPONSIVE FOR MOBILE & DESKTOP - NO CUT-OFFS) -->
   <!-- ========================================================================= -->
-  <header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300">
-    <div class="h-20 sm:h-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300">
+    <div class="h-16 sm:h-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- TOP-LEFT: Target Destination for KREVO Logo -->
-      <a class="flex items-center gap-3 sm:gap-4 shrink-0 group" href="#hero-nexus">
-        <div id="target-krevo-logo" class="h-12 sm:h-14 px-3 py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-md border border-slate-800 transition-transform duration-300 group-hover:scale-105">
+      <a class="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0" href="#hero-nexus">
+        <div id="target-krevo-logo" class="h-10 sm:h-13 px-2 sm:px-3 py-1 sm:py-1.5 bg-slate-950 rounded-xl flex items-center justify-center shadow-sm border border-slate-800 transition-transform duration-300 group-hover:scale-105 shrink-0">
           <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e"/>
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col truncate">
           <div class="flex items-baseline leading-none">
-            <span class="krevo-font uppercase font-extrabold text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 mr-1.5">KREVO</span>
-            <span class="font-display text-base sm:text-lg font-black tracking-wider text-slate-950 uppercase">TECHFEST</span>
+            <span class="krevo-font uppercase font-extrabold text-lg sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 mr-1">KREVO</span>
+            <span class="font-display text-xs sm:text-base font-black tracking-wider text-slate-950 uppercase">TECHFEST</span>
           </div>
-          <span class="font-mono text-[10px] sm:text-[11px] text-sky-700 tracking-widest uppercase mt-1 font-bold">
+          <span class="font-mono text-[9px] sm:text-[10px] text-sky-700 tracking-wider uppercase mt-0.5 font-bold truncate">
             Eastern Uttar Pradesh
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden xl:flex items-center gap-7">
+      <nav class="hidden xl:flex items-center gap-6">
         <a class="nav-link font-display text-sm font-bold text-slate-900 hover:text-sky-600 transition-colors py-1" href="#hero-nexus">Nexus</a>
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#innovation-marketplace">Marketplace</a>
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#chief-guests">Special Guests</a>
@@ -356,37 +349,35 @@
         <a class="nav-link font-display text-sm font-bold text-slate-700 hover:text-sky-600 transition-colors py-1" href="#sponsor-desk">Sponsor Us</a>
       </nav>
 
-      <!-- TOP-RIGHT: DDU Logo & Register Now Button -->
-      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+      <!-- TOP-RIGHT: DDU Logo & DIRECT UNSTOP REGISTRATION LINK (NEVER CUT OFF ON MOBILE) -->
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
         <!-- DDU Logo Target -->
-        <div class="flex items-center gap-2 pl-2 sm:pl-3 border-l border-slate-200">
-          <div id="target-ddu-logo" class="h-12 sm:h-14 w-12 sm:w-14 rounded-xl bg-white p-1 shadow-sm border border-slate-300 flex items-center justify-center overflow-hidden hover:rotate-3 transition-transform">
+        <div class="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-3 border-l border-slate-200 shrink-0">
+          <div id="target-ddu-logo" class="h-9 sm:h-12 w-9 sm:w-12 rounded-xl bg-white p-1 shadow-sm border border-slate-300 flex items-center justify-center overflow-hidden hover:rotate-3 transition-transform shrink-0">
             <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"/>
           </div>
-          <div class="hidden sm:flex flex-col text-left">
+          <div class="hidden lg:flex flex-col text-left">
             <span class="font-display text-[11px] font-bold text-slate-900 leading-tight">D.D.U. Gorakhpur</span>
-            <span class="font-mono text-[9px] text-amber-700 uppercase tracking-wider font-bold">Official Venue Partner</span>
+            <span class="font-mono text-[9px] text-amber-700 uppercase tracking-wider font-bold">Venue Partner</span>
           </div>
         </div>
 
-        <!-- Register Now Action Button: TRIGGERS "Registration Starting Soon!" -->
-        <button onclick="triggerRegisterStartingSoon()" class="relative group overflow-hidden px-5 py-2.5 rounded-xl text-white font-display text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 cursor-pointer">
-          <span class="relative z-10 flex items-center gap-1.5">
-            <span>Register Now</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
-          </span>
-          <span class="absolute inset-0 bg-gradient-to-r from-purple-600 via-indigo-600 to-sky-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-        </button>
+        <!-- DIRECT UNSTOP REGISTRATION BUTTON (Responsive, fits perfectly on mobile) -->
+        <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="relative group overflow-hidden px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl text-white font-display text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all duration-300 active:scale-95 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 shrink-0 inline-flex items-center gap-1 sm:gap-1.5">
+          <span>Register</span>
+          <span class="hidden xs:inline">Now</span>
+          <span class="material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:translate-x-0.5">open_in_new</span>
+        </a>
 
         <!-- Mobile Drawer Toggle -->
-        <button aria-label="Toggle Mobile Menu" onclick="toggleMobileDrawer()" class="xl:hidden p-2 text-slate-700 hover:text-sky-600 rounded-lg bg-slate-100">
-          <span class="material-symbols-outlined text-2xl">menu</span>
+        <button aria-label="Toggle Mobile Menu" onclick="toggleMobileDrawer()" class="xl:hidden p-1.5 text-slate-700 hover:text-sky-600 rounded-lg bg-slate-100 shrink-0">
+          <span class="material-symbols-outlined text-xl sm:text-2xl">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobile-drawer" class="hidden xl:hidden bg-white border-b border-slate-200 px-6 py-4 shadow-xl">
+    <div id="mobile-drawer" class="hidden xl:hidden bg-white/98 border-b border-slate-200 px-6 py-4 shadow-xl">
       <nav class="flex flex-col gap-3 font-display text-sm font-bold text-slate-800">
         <a class="py-2 hover:text-sky-600" href="#hero-nexus" onclick="toggleMobileDrawer()">Nexus Overview</a>
         <a class="py-2 hover:text-sky-600" href="#innovation-marketplace" onclick="toggleMobileDrawer()">Innovation Marketplace</a>
@@ -394,76 +385,80 @@
         <a class="py-2 hover:text-sky-600" href="#venue-partner" onclick="toggleMobileDrawer()">Venue Partner (DDU)</a>
         <a class="py-2 hover:text-sky-600" href="#social-hub" onclick="toggleMobileDrawer()">Community Network</a>
         <a class="py-2 hover:text-sky-600" href="#sponsor-desk" onclick="toggleMobileDrawer()">Sponsor TechFest</a>
+        <a class="py-2 text-sky-600 font-extrabold flex items-center justify-between border-t border-slate-100 pt-3" href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer">
+          <span>Register on Unstop</span>
+          <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </a>
       </nav>
     </div>
   </header>
 
   <!-- ========================================================================= -->
-  <!-- 6. MAIN CONTENT (CLEAN LIGHT THEME WITH CRISP DARK READABLE TEXT) -->
+  <!-- 6. MAIN CONTENT (LIGHT THEME, CRISP TYPOGRAPHY & APPEALING DESIGN) -->
   <!-- ========================================================================= -->
-  <main class="relative z-10 w-full pt-20 sm:pt-24">
+  <main class="relative z-10 w-full pt-16 sm:pt-20">
 
     <!-- ======================================================================= -->
     <!-- SECTION 1: HERO NEXUS -->
     <!-- ======================================================================= -->
-    <section id="hero-nexus" class="relative w-full min-h-[92vh] flex items-center justify-center overflow-hidden py-16 px-4 sm:px-6 lg:px-8">
+    <section id="hero-nexus" class="relative w-full min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       
       <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
         
         <!-- Badge -->
-        <div class="reveal-elem inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white shadow-sm border border-sky-300 mb-6 group hover:border-indigo-400 transition-all">
-          <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-          <span class="font-display text-xs sm:text-sm text-slate-900 font-extrabold tracking-wide">
+        <div class="reveal-elem inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-white shadow-sm border border-sky-300 mb-4 sm:mb-6 group hover:border-indigo-400 transition-all max-w-full">
+          <span class="flex h-2 sm:h-2.5 w-2 sm:w-2.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
+          <span class="font-display text-[11px] sm:text-sm text-slate-900 font-extrabold tracking-wide truncate">
             Eastern UP's Biggest Student Led TechFest
           </span>
           <span class="text-xs text-slate-400 hidden sm:inline">•</span>
-          <span class="font-mono text-[11px] text-sky-700 font-bold uppercase tracking-wider hidden sm:inline">
+          <span class="font-mono text-[10px] sm:text-[11px] text-sky-700 font-bold uppercase tracking-wider hidden sm:inline">
             Organized by KREVO
           </span>
         </div>
 
         <!-- Master Title: Crisp Dark Typography with Vivid Gradient -->
-        <h1 class="reveal-elem text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-4 text-slate-950">
-          <span class="krevo-font text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 uppercase mr-2">KREVO</span>
+        <h1 class="reveal-elem text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.12] mb-3 sm:mb-4 text-slate-950 px-2">
+          <span class="krevo-font text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 uppercase mr-1 sm:mr-2">KREVO</span>
           <span class="text-slate-950 uppercase font-display">TECHFEST</span>
         </h1>
 
         <!-- Subheading -->
-        <p class="reveal-elem font-display text-lg sm:text-2xl text-slate-900 font-bold tracking-tight mb-4">
+        <p class="reveal-elem font-display text-base sm:text-2xl text-slate-900 font-bold tracking-tight mb-3 sm:mb-4 px-2">
           Eastern UP's Flagship Student Technology &amp; Project Marketplace
         </p>
 
         <!-- Descriptive Badge Box with Venue Partner Clarification -->
-        <p class="reveal-elem font-body text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed mb-8 font-medium bg-white/95 p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="reveal-elem font-body text-xs sm:text-base text-slate-700 max-w-3xl leading-relaxed mb-6 sm:mb-8 font-medium bg-white/95 p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mx-2">
           An Open Project Marketplace &amp; Tech Summit organized by <span class="krevo-font font-bold uppercase text-sky-700">KREVO</span>, with Deen Dayal Upadhyaya Gorakhpur University as the <span class="font-bold text-amber-800">Official Venue Partner</span>.
         </p>
 
         <!-- Status Information Cards -->
-        <div class="reveal-elem flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
-          <div class="tilt-card-3d glow-card inline-flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl shadow-sm border border-slate-200">
-            <span class="text-base">🗓️</span>
-            <span class="font-display text-xs sm:text-sm text-slate-800 font-medium">Event Date: <span class="text-sky-700 font-bold">Announcing Soon</span></span>
+        <div class="reveal-elem flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-8 sm:mb-10 px-2">
+          <div class="tilt-card-3d glow-card inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
+            <span>🗓️</span>
+            <span class="font-display text-slate-800 font-medium">Event Date: <span class="text-sky-700 font-bold">Announcing Soon</span></span>
           </div>
-          <div class="tilt-card-3d glow-card inline-flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl shadow-sm border border-slate-200">
-            <span class="text-base">📍</span>
-            <span class="font-display text-xs sm:text-sm text-slate-800 font-medium">Official Venue Partner: <span class="text-amber-700 font-bold">D.D.U. Gorakhpur University</span></span>
+          <div class="tilt-card-3d glow-card inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
+            <span>📍</span>
+            <span class="font-display text-slate-800 font-medium">Official Venue Partner: <span class="text-amber-700 font-bold">D.D.U. Gorakhpur University</span></span>
           </div>
-          <div class="tilt-card-3d glow-card inline-flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl shadow-sm border border-slate-200">
+          <div class="tilt-card-3d glow-card inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
             <span class="material-symbols-outlined text-indigo-600 text-base">verified</span>
-            <span class="font-display text-xs sm:text-sm text-slate-800 font-medium">Organized by: <span class="krevo-font text-slate-950 font-extrabold uppercase">KREVO</span></span>
+            <span class="font-display text-slate-800 font-medium">Organized by: <span class="krevo-font text-slate-950 font-extrabold uppercase">KREVO</span></span>
           </div>
         </div>
 
-        <!-- Master Interactive CTAs -->
-        <div class="reveal-elem flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
-          <button onclick="triggerRegisterStartingSoon()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 hover:from-sky-700 hover:to-purple-700 text-white font-display text-sm font-bold rounded-xl shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 cursor-pointer group">
-            <span>Register Now</span>
-            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">rocket_launch</span>
-          </button>
+        <!-- Master Interactive CTAs: UNSTOP REGISTRATION DIRECT LINK -->
+        <div class="reveal-elem flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md px-4">
+          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 hover:from-sky-700 hover:to-purple-700 text-white font-display text-sm font-bold rounded-xl shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group text-center">
+            <span>Register on Unstop</span>
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">open_in_new</span>
+          </a>
           
-          <a href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 bg-white hover:bg-emerald-50 text-emerald-700 font-display text-sm font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-emerald-300 flex items-center justify-center gap-2">
+          <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3.5 sm:px-6 sm:py-4 bg-white hover:bg-emerald-50 text-emerald-700 font-display text-sm font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-emerald-300 flex items-center justify-center gap-2 text-center">
             <span class="material-symbols-outlined text-lg text-emerald-600">chat</span>
-            <span>Join WhatsApp</span>
+            <span>Direct WhatsApp Chat</span>
           </a>
         </div>
       </div>
@@ -472,35 +467,35 @@
     <!-- ======================================================================= -->
     <!-- KINETIC SCROLLING MARQUEE BANNER -->
     <!-- ======================================================================= -->
-    <div class="w-full overflow-hidden bg-slate-900 border-y border-slate-800 py-3 shadow-inner">
-      <div class="marquee-track flex items-center gap-8 text-xs font-mono font-bold tracking-widest text-sky-300 uppercase">
+    <div class="w-full overflow-hidden bg-slate-900 border-y border-slate-800 py-2.5 sm:py-3 shadow-inner">
+      <div class="marquee-track flex items-center gap-6 sm:gap-8 text-[11px] sm:text-xs font-mono font-bold tracking-widest text-sky-300 uppercase">
         <span class="flex items-center gap-2 text-white">⚡ KREVO TECHFEST 2026</span>
         <span class="text-amber-400">• VENUE: D.D.U. GORAKHPUR UNIVERSITY</span>
-        <span class="text-white">• OPEN PROJECT MARKETPLACE</span>
+        <span class="text-white">• REGISTER NOW ON UNSTOP</span>
         <span class="text-emerald-400">• HARDWARE • SOFTWARE • ROBOTICS • AI</span>
         <span class="text-white">• NATIONAL STUDENT INNOVATORS</span>
-        <span class="text-purple-300">• LIVE DEMOS &amp; AWARDS</span>
+        <span class="text-purple-300">• LIVE DEMOS &amp; CASH PRIZES</span>
         <span class="flex items-center gap-2 text-white">⚡ KREVO TECHFEST 2026</span>
         <span class="text-amber-400">• VENUE: D.D.U. GORAKHPUR UNIVERSITY</span>
-        <span class="text-white">• OPEN PROJECT MARKETPLACE</span>
+        <span class="text-white">• REGISTER NOW ON UNSTOP</span>
         <span class="text-emerald-400">• HARDWARE • SOFTWARE • ROBOTICS • AI</span>
         <span class="text-white">• NATIONAL STUDENT INNOVATORS</span>
-        <span class="text-purple-300">• LIVE DEMOS &amp; AWARDS</span>
+        <span class="text-purple-300">• LIVE DEMOS &amp; CASH PRIZES</span>
       </div>
     </div>
 
     <!-- ======================================================================= -->
     <!-- SECTION 2: THE INNOVATION MARKETPLACE -->
     <!-- ======================================================================= -->
-    <section id="innovation-marketplace" class="w-full py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
+    <section id="innovation-marketplace" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
       <div class="max-w-6xl mx-auto">
         
-        <div class="reveal-elem flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div class="reveal-elem flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-12 sm:mb-16">
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-mono text-xs uppercase tracking-widest mb-3 font-bold border border-sky-300">
               Pillar Architecture
             </div>
-            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight">
               How The TechFest Marketplace Functions
             </h2>
           </div>
@@ -614,59 +609,37 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- SECTION 3: SPECIAL CHIEF GUESTS & DIGNITARIES -->
+    <!-- SECTION 3: SPECIAL CHIEF GUESTS & DIGNITARIES (STRICT ORDER & BREATHING) -->
+    <!-- ORDER: 1. RAVI KISHAN SIR -> 2. VC SIR (PROF. K.P. SINGH) -> 3. AMIT BATHWAL SIR -->
     <!-- ======================================================================= -->
-    <section id="chief-guests" class="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
+    <section id="chief-guests" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
       <div class="max-w-6xl mx-auto">
         
-        <div class="reveal-elem text-center max-w-2xl mx-auto mb-16">
+        <div class="reveal-elem text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs uppercase tracking-widest mb-3 font-bold border border-emerald-300">
             Honored Keynotes &amp; Patrons
           </div>
-          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight">
             Special Chief Guests &amp; Dignitaries
           </h2>
-          <p class="font-body text-slate-700 mt-3 text-sm sm:text-base font-medium">
-            Joined by respected leaders from industry, public service, and academia supporting student talent across Eastern Uttar Pradesh.
+          <p class="font-body text-slate-700 mt-2 sm:mt-3 text-xs sm:text-base font-medium">
+            Joined by respected leaders from public service, academia, and industry supporting student talent across Eastern Uttar Pradesh.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           
-          <!-- Dignitary 1: Amit Bathwal -->
-          <div class="reveal-elem tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden group">
-            <div class="relative w-full h-[400px] bg-slate-950 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Amit Bathwal, Managing Director of Bathwal Group of Companies" class="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjYL1H7nj4tPoaEKB9Op5Kw_OPQCItLP_pg8-mcKsE-akZM3nYVbP65vfq10YQgkFmVQR7juybwdWdt_u53Vs7eQSDzSrr5TF5aFOSVcLCqzJfKGpVhKu6sv3vpu9UN8T8t5yXjzYmWPS0GaRVEmH6bk1gbwXRHgxZbeTBr0evBQkuG0xfhjjW1TD-noSqQcQg-V40dKiH64NVpVEx-wjP35h7yJXDHVB1d4xgNK403BpT-gTULI0F"/>
-              <div class="absolute bottom-3 left-3">
-                <span class="px-2.5 py-1 rounded-md bg-sky-600 text-white font-mono text-[10px] uppercase font-bold tracking-wider">Industry Keynote</span>
+          <!-- 1. TOP PRIORITY: RAVI KISHAN SIR (CHIEF GUEST) -->
+          <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-amber-300 shadow-md overflow-hidden group">
+            <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
+              <img alt="Ravi Kishan, Honorable Member of Parliament" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc2ve5YbNjptN02z84DqdqWpVA3CksdBY2Njqy2igjIfpACffIRtnacC5zmnoEmPv7xvxC0j2Qnod9VfdfN4CglkkJzTFudxPyE-okjzL7s5Nc1uKvEEw5-bepeCmlNdnB8-Ue9Uvhk-lRaUj93JbynbqFrLoT1qvb7s35ayQ4PW2Qq173w4t0QaVBuaystAe-sd96jEmyF2H-wIQWpqjxY0SlBknhxiegpZ-1xErPo-FMSZ6YCLD4"/>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 01 // Chief Guest</span>
               </div>
             </div>
-            <div class="p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
               <div>
-                <h3 class="font-display text-2xl font-bold text-slate-950">
-                  Amit Bathwal
-                </h3>
-                <p class="font-mono text-xs text-sky-700 font-bold mt-1">
-                  Managing Director, Bathwal Group of Companies
-                </p>
-                <p class="font-body text-xs text-slate-600 mt-3 leading-relaxed">
-                  Prominent industrialist and business mentor, encouraging regional student innovation and practical technical development across Eastern Uttar Pradesh.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dignitary 2: Ravi Kishan -->
-          <div class="reveal-elem tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden group">
-            <div class="relative w-full h-[400px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Ravi Kishan, Honorable Member of Parliament" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc2ve5YbNjptN02z84DqdqWpVA3CksdBY2Njqy2igjIfpACffIRtnacC5zmnoEmPv7xvxC0j2Qnod9VfdfN4CglkkJzTFudxPyE-okjzL7s5Nc1uKvEEw5-bepeCmlNdnB8-Ue9Uvhk-lRaUj93JbynbqFrLoT1qvb7s35ayQ4PW2Qq173w4t0QaVBuaystAe-sd96jEmyF2H-wIQWpqjxY0SlBknhxiegpZ-1xErPo-FMSZ6YCLD4"/>
-              <div class="absolute bottom-3 left-3">
-                <span class="px-2.5 py-1 rounded-md bg-amber-600 text-white font-mono text-[10px] uppercase font-bold tracking-wider">Chief Guest</span>
-              </div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
-              <div>
-                <h3 class="font-display text-2xl font-bold text-slate-950">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-950">
                   Ravi Kishan
                 </h3>
                 <p class="font-mono text-xs text-amber-700 font-bold mt-1">
@@ -679,17 +652,17 @@
             </div>
           </div>
 
-          <!-- Dignitary 3: Prof. K.P. Singh -->
-          <div class="reveal-elem tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden group">
-            <div class="relative w-full h-[400px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
-              <img alt="Prof. K.P. Singh, Honorable Vice-Chancellor" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgGK6MlITavq7s-eurtLpD0SmweSrL7WlG3W1amEvFqPQciFY14WLqy7mnR_aBDGWltsv67MNyHfo2-wbzCRMz64mY8WrrHi2d-UqtkKn8m6VRmlxifuLteaTrdrPiWIT-BH6KMgIO9wUa5F5HKaiM_vnYdwCbm9eohxkGXri03LVOXqfble1GfHY-_kLBg5Vmm0vPl3JvxzWABuYjL3h0SGeLKDCDrbkkrDt2FHvWmWGfk9Nf4s-"/>
-              <div class="absolute bottom-3 left-3">
-                <span class="px-2.5 py-1 rounded-md bg-purple-600 text-white font-mono text-[10px] uppercase font-bold tracking-wider">Academic Patron</span>
+          <!-- 2. SECOND PRIORITY: VC SIR (PROF. K.P. SINGH - PATRON) -->
+          <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-purple-300 shadow-md overflow-hidden group">
+            <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
+              <img alt="Prof. K.P. Singh, Honorable Vice-Chancellor" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgGK6MlITavq7s-eurtLpD0SmweSrL7WlG3W1amEvFqPQciFY14WLqy7mnR_aBDGWltsv67MNyHfo2-wbzCRMz64mY8WrrHi2d-UqtkKn8m6VRmlxifuLteaTrdrPiWIT-BH6KMgIO9wUa5F5HKaiM_vnYdwCbm9eohxkGXri03LVOXqfble1GfHY-_kLBg5Vmm0vPl3JvxzWABuYjL3h0SGeLKDCDrbkkrDt2FHvWmWGfk9Nf4s-"/>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-lg bg-purple-600 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 02 // Academic Patron</span>
               </div>
             </div>
-            <div class="p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
               <div>
-                <h3 class="font-display text-2xl font-bold text-slate-950">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-950">
                   Prof. K.P. Singh
                 </h3>
                 <p class="font-mono text-xs text-purple-700 font-bold mt-1">
@@ -702,6 +675,29 @@
             </div>
           </div>
 
+          <!-- 3. THIRD PRIORITY: AMIT BATHWAL SIR (INDUSTRY KEYNOTE) -->
+          <div class="reveal-elem guest-breathing-card tilt-card-3d glow-card flex flex-col rounded-2xl bg-white border-2 border-sky-300 shadow-md overflow-hidden group">
+            <div class="relative w-full h-80 sm:h-96 md:h-[410px] bg-slate-950 flex items-center justify-center overflow-hidden p-2">
+              <img alt="Amit Bathwal, Managing Director of Bathwal Group of Companies" class="w-full h-full object-contain object-top transition-transform duration-700 group-hover:scale-105 rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjYL1H7nj4tPoaEKB9Op5Kw_OPQCItLP_pg8-mcKsE-akZM3nYVbP65vfq10YQgkFmVQR7juybwdWdt_u53Vs7eQSDzSrr5TF5aFOSVcLCqzJfKGpVhKu6sv3vpu9UN8T8t5yXjzYmWPS0GaRVEmH6bk1gbwXRHgxZbeTBr0evBQkuG0xfhjjW1TD-noSqQcQg-V40dKiH64NVpVEx-wjP35h7yJXDHVB1d4xgNK403BpT-gTULI0F"/>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs uppercase font-extrabold tracking-wider shadow-md">Priority 03 // Industry Keynote</span>
+              </div>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between border-t border-slate-100 bg-white">
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-950">
+                  Amit Bathwal
+                </h3>
+                <p class="font-mono text-xs text-sky-700 font-bold mt-1">
+                  Managing Director, Bathwal Group of Companies
+                </p>
+                <p class="font-body text-xs text-slate-600 mt-3 leading-relaxed">
+                  Prominent industrialist and business mentor, encouraging regional student innovation and practical technical development across Eastern Uttar Pradesh.
+                </p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -709,18 +705,18 @@
     <!-- ======================================================================= -->
     <!-- SECTION 4: OFFICIAL VENUE PARTNER (DDU GORAKHPUR UNIVERSITY) -->
     <!-- ======================================================================= -->
-    <section id="venue-partner" class="w-full py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
+    <section id="venue-partner" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
       <div class="max-w-6xl mx-auto">
         <div class="reveal-elem p-6 sm:p-10 lg:p-12 rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <!-- Left Gate Image -->
             <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl shadow-md border border-slate-200">
-              <img alt="D.D.U. Gorakhpur University Main Gate" class="w-full h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_"/>
+              <img alt="D.D.U. Gorakhpur University Main Gate" class="w-full h-72 sm:h-96 md:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_"/>
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
                 <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 font-bold bg-amber-950/60 px-2 py-0.5 rounded">Official Venue Partner</span>
-                <h4 class="font-display text-xl font-bold mt-1 text-white">D.D.U. Gorakhpur University</h4>
+                <h4 class="font-display text-lg sm:text-xl font-bold mt-1 text-white">D.D.U. Gorakhpur University</h4>
                 <p class="font-body text-xs text-slate-200">Civil Lines, Gorakhpur</p>
               </div>
             </div>
@@ -740,28 +736,28 @@
               <!-- Feature Grid -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span class="material-symbols-outlined text-sky-700 text-2xl">store</span>
+                  <span class="material-symbols-outlined text-sky-700 text-2xl shrink-0">store</span>
                   <div>
                     <h5 class="font-display text-xs font-bold text-slate-900">Spacious Expo Lawns</h5>
                     <p class="font-body text-[11px] text-slate-600 mt-0.5">Dedicated zones for project demonstration stalls and exhibits.</p>
                   </div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span class="material-symbols-outlined text-emerald-700 text-2xl">bolt</span>
+                  <span class="material-symbols-outlined text-emerald-700 text-2xl shrink-0">bolt</span>
                   <div>
                     <h5 class="font-display text-xs font-bold text-slate-900">Power &amp; Network Support</h5>
                     <p class="font-body text-[11px] text-slate-600 mt-0.5">Continuous electrical supply and networking for live projects.</p>
                   </div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span class="material-symbols-outlined text-purple-700 text-2xl">podium</span>
+                  <span class="material-symbols-outlined text-purple-700 text-2xl shrink-0">podium</span>
                   <div>
                     <h5 class="font-display text-xs font-bold text-slate-900">Main Auditorium</h5>
                     <p class="font-body text-[11px] text-slate-600 mt-0.5">High-capacity hall for keynote talks and awards ceremony.</p>
                   </div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span class="material-symbols-outlined text-amber-700 text-2xl">near_me</span>
+                  <span class="material-symbols-outlined text-amber-700 text-2xl shrink-0">near_me</span>
                   <div>
                     <h5 class="font-display text-xs font-bold text-slate-900">Centrally Located</h5>
                     <p class="font-body text-[11px] text-slate-600 mt-0.5">Easy transit from Gorakhpur Junction and Airport.</p>
@@ -784,17 +780,17 @@
     <!-- ======================================================================= -->
     <!-- SECTION 5: OFFICIAL SOCIAL COMMUNITY NETWORK -->
     <!-- ======================================================================= -->
-    <section id="social-hub" class="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
+    <section id="social-hub" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
       <div class="max-w-6xl mx-auto">
         
-        <div class="reveal-elem text-center max-w-2xl mx-auto mb-16">
+        <div class="reveal-elem text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 text-purple-900 font-mono text-xs uppercase tracking-widest mb-3 font-bold border border-purple-200">
             Official Community Network
           </div>
-          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight">
             Connect Across Our Socials
           </h2>
-          <p class="font-body text-slate-700 mt-3 text-sm sm:text-base font-medium">
+          <p class="font-body text-slate-700 mt-2 sm:mt-3 text-xs sm:text-base font-medium">
             Stay updated with official schedules, participant spotlights, and event announcements through our verified handles.
           </p>
         </div>
@@ -870,42 +866,42 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- SECTION 6: SPONSOR DESK (STRICTLY WHATSAPP, EMAIL, AND PHONE NO ONLY) -->
+    <!-- SECTION 6: SPONSOR DESK (DIRECT WHATSAPP CHAT, EMAIL, AND PHONE NO ONLY) -->
     <!-- ======================================================================= -->
-    <section id="sponsor-desk" class="w-full py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
+    <section id="sponsor-desk" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/70 border-b border-slate-200">
       <div class="max-w-5xl mx-auto">
-        <div class="reveal-elem p-8 sm:p-12 lg:p-16 rounded-3xl bg-white border border-slate-200 shadow-xl relative overflow-hidden">
+        <div class="reveal-elem p-6 sm:p-12 lg:p-16 rounded-3xl bg-white border border-slate-200 shadow-xl relative overflow-hidden">
           
-          <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-mono text-xs uppercase tracking-widest font-bold mb-4 border border-sky-300">
               Sponsor Desk &amp; Inquiries
             </div>
-            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
               Sponsor <span class="krevo-font text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600">KREVO</span> TechFest
             </h2>
-            <p class="font-body text-slate-700 text-sm sm:text-base mt-4 font-medium leading-relaxed">
+            <p class="font-body text-slate-700 text-xs sm:text-base mt-3 sm:mt-4 font-medium leading-relaxed">
               For event sponsorship, brand partnerships, or exhibition inquiries, connect directly through our official channels:
             </p>
           </div>
 
-          <!-- STRICTLY: WhatsApp Link, Email, and Phone Number (No extra fluff) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- STRICTLY: Direct WhatsApp Chat, Email, and Phone Number -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             
-            <!-- 1. WhatsApp Link -->
-            <a href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer" class="tilt-card-3d glow-card p-6 rounded-2xl bg-emerald-50/80 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <!-- 1. Direct WhatsApp Chat Link -->
+            <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="tilt-card-3d glow-card p-6 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
               <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">chat</span>
               </div>
-              <span class="font-display text-lg font-bold text-slate-950">WhatsApp</span>
-              <span class="font-mono text-xs text-emerald-700 font-bold mt-1">Official WhatsApp Group</span>
+              <span class="font-display text-lg font-bold text-slate-950">WhatsApp Direct</span>
+              <span class="font-mono text-xs text-emerald-700 font-bold mt-1">Direct Chat with Team</span>
               <div class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 text-white font-mono text-xs font-bold flex items-center gap-1 shadow-sm transition-colors">
-                <span>Chat on WhatsApp</span>
+                <span>Start Direct Chat</span>
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
               </div>
             </a>
 
             <!-- 2. Email Address -->
-            <a href="mailto:krevo.team@gmail.com" class="tilt-card-3d glow-card p-6 rounded-2xl bg-sky-50/80 border-2 border-sky-300 hover:border-sky-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <a href="mailto:krevo.team@gmail.com" class="tilt-card-3d glow-card p-6 rounded-2xl bg-sky-50/90 border-2 border-sky-300 hover:border-sky-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
               <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">mail</span>
               </div>
@@ -918,7 +914,7 @@
             </a>
 
             <!-- 3. Phone Number -->
-            <a href="tel:+918765803997" class="tilt-card-3d glow-card p-6 rounded-2xl bg-indigo-50/80 border-2 border-indigo-300 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
+            <a href="tel:+918765803997" class="tilt-card-3d glow-card p-6 rounded-2xl bg-indigo-50/90 border-2 border-indigo-300 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group">
               <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-3xl">call</span>
               </div>
@@ -932,6 +928,40 @@
 
           </div>
 
+          <!-- ================================================================= -->
+          <!-- DEDICATED CONTRIBUTION CALLOUT: "IF YOU WANT TO CONTRIBUTE..." -->
+          <!-- ================================================================= -->
+          <div class="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-slate-200">
+            <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50 to-purple-50 border border-indigo-200/80 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+              <div class="flex flex-col text-center md:text-left">
+                <div class="inline-flex items-center justify-center md:justify-start gap-1.5 text-xs font-mono font-bold uppercase text-indigo-700 tracking-wider mb-1">
+                  <span class="material-symbols-outlined text-sm">favorite</span>
+                  <span>Community &amp; Student Support</span>
+                </div>
+                <h3 class="font-display text-lg sm:text-2xl font-bold text-slate-950">
+                  If you want to contribute even a small amount for this initiative, Contact Us.
+                </h3>
+                <p class="font-body text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
+                  Every small contribution directly supports student hardware projects, travel stipends, and technical prototypes for student teams across Eastern UP.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-3 text-xs font-mono font-semibold text-slate-700">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-indigo-600">groups</span> KREVO Team</span>
+                  <span>•</span>
+                  <a href="tel:+918765803997" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-sky-600">call</span> +91 8765803997</a>
+                  <span>•</span>
+                  <a href="mailto:krevo.team@gmail.com" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> krevo.team@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- Direct Chat Action Button -->
+              <a href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 flex items-center gap-2 shrink-0 group text-center">
+                <span class="material-symbols-outlined text-lg">chat</span>
+                <span>Contact Us on WhatsApp</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -942,13 +972,13 @@
   <!-- 7. FOOTER (HIGH CONTRAST DARK BACKGROUND WITH BRIGHT READABLE TEXT) -->
   <!-- ========================================================================= -->
   <footer class="w-full bg-slate-950 text-white border-t border-slate-800 relative z-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
         
         <!-- Col 1 -->
         <div class="flex flex-col gap-4">
-          <div class="flex items-center gap-4">
-            <div class="h-14 px-3.5 py-1.5 bg-black rounded-xl flex items-center justify-center shadow-md border border-slate-700">
+          <div class="flex items-center gap-3">
+            <div class="h-12 sm:h-14 px-3 py-1 bg-black rounded-xl flex items-center justify-center shadow-md border border-slate-700">
               <img alt="KREVO Logo" class="h-full w-auto object-contain filter drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJB6TnlUPAawcSIzv6nXul4eHoeMgj0cQP1Fz0WSVdsX2DJYebBlYEY0EJ3g7rWoWsEMzoJLORyfGRRyGlyQYIXG3WqlVjgcK-YJ0EJIrkcBPwJShF02BNRgYMvG38iJK-kEtCF0bXKwr_IF8gWUkeHvWu-mgCGf8cmbi3cPHenGO6om-s130fvroIf4WrtvvILXkXOWul_WCSSfCMcnllIbTJ9i4l7-fiuLkIhpv8q-hDsfOM8p_e"/>
             </div>
             <div class="flex flex-col">
@@ -970,13 +1000,13 @@
           <span class="font-display text-sm text-white font-bold uppercase tracking-wider">
             Official Venue Partner
           </span>
-          <div class="flex items-center gap-3.5 p-3.5 bg-slate-900 rounded-2xl border border-slate-800 shadow-sm">
-            <div class="h-14 w-14 rounded-xl bg-white p-1 border border-amber-400 flex items-center justify-center shrink-0">
+          <div class="flex items-center gap-3 p-3 bg-slate-900 rounded-2xl border border-slate-800 shadow-sm">
+            <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white p-1 border border-amber-400 flex items-center justify-center shrink-0">
               <img alt="D.D.U. Gorakhpur University" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"/>
             </div>
             <div class="flex flex-col">
               <span class="font-display text-xs text-white font-bold">D.D.U. Gorakhpur University</span>
-              <span class="font-mono text-[10px] text-amber-400">Official Campus Venue Partner</span>
+              <span class="font-mono text-[10px] text-amber-400 font-bold">Official Campus Venue Partner</span>
             </div>
           </div>
           <p class="font-body text-xs text-slate-400">
@@ -989,11 +1019,15 @@
           <span class="font-display text-sm text-white font-bold uppercase tracking-wider">
             Direct Communication
           </span>
-          <a class="flex items-center gap-3 p-3 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-lg">chat</span>
-            <span>Official WhatsApp Community</span>
+          <a class="flex items-center gap-2.5 p-2.5 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://wa.me/message/2YHSORAX5J4TB1" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-base text-emerald-400">chat</span>
+            <span>Direct WhatsApp Chat</span>
           </a>
-          <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
+          <a class="flex items-center gap-2.5 p-2.5 bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 rounded-xl transition-colors font-mono text-xs font-bold" href="https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-base text-sky-400">groups</span>
+            <span>Community WhatsApp Group</span>
+          </a>
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-300 mt-1">
             <span class="material-symbols-outlined text-sky-400 text-base">call</span>
             <a href="tel:+918765803997" class="hover:text-white transition-colors">+91 8765803997</a>
           </div>
@@ -1005,21 +1039,25 @@
 
         <!-- Col 4: Quick Navigation -->
         <div class="flex flex-col gap-2">
-          <span class="font-display text-sm text-white font-bold uppercase tracking-wider mb-2">
+          <span class="font-display text-sm text-white font-bold uppercase tracking-wider mb-1">
             Summit Explorer
           </span>
-          <a href="#hero-nexus" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">01. Nexus Overview</a>
-          <a href="#innovation-marketplace" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">02. Marketplace Architecture</a>
-          <a href="#chief-guests" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">03. Keynote Guests &amp; Dignitaries</a>
-          <a href="#venue-partner" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">04. Official Venue Partner</a>
-          <a href="#social-hub" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">05. Official Social Media</a>
-          <a href="#sponsor-desk" class="text-xs text-slate-400 hover:text-sky-400 py-1 transition-colors">06. Sponsor KREVO</a>
+          <a href="https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 font-bold hover:underline py-0.5 flex items-center gap-1">
+            <span>Register on Unstop</span>
+            <span class="material-symbols-outlined text-xs">open_in_new</span>
+          </a>
+          <a href="#hero-nexus" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">01. Nexus Overview</a>
+          <a href="#innovation-marketplace" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">02. Marketplace Architecture</a>
+          <a href="#chief-guests" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">03. Keynote Guests &amp; Dignitaries</a>
+          <a href="#venue-partner" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">04. Official Venue Partner</a>
+          <a href="#social-hub" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">05. Official Social Media</a>
+          <a href="#sponsor-desk" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">06. Sponsor KREVO</a>
         </div>
 
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div class="pt-6 sm:pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400 text-center sm:text-left">
         <span>© 2026 KREVO TechFest. Eastern UP's Biggest Student Led TechFest.</span>
         <span>Organized by KREVO • Official Venue Partner: D.D.U. Gorakhpur University</span>
       </div>
@@ -1030,18 +1068,14 @@
   <!-- 8. THREE.JS 3D CONTINUOUS SCROLL ENGINE & CONTROLS -->
   <!-- ========================================================================= -->
   <script>
-    /* ==========================================================================
-       SELF-XSS SECURITY DETERRENT WARNING
-       ========================================================================== */
+    /* Security Deterrent Notice */
     console.log(
       "%cSTOP!\n%cThis browser console is intended exclusively for authorized developers. Pasting untrusted code here can compromise your security.",
       "color: red; font-size: 24px; font-weight: bold;",
       "color: #0284c7; font-size: 14px;"
     );
 
-    /* ==========================================================================
-       SYNTHETIC WEB AUDIO ENGINE (FUTURISTIC SFX)
-       ========================================================================== */
+    /* Synthetic Web Audio FX */
     let audioCtx = null;
     let sfxEnabled = true;
 
@@ -1052,7 +1086,7 @@
       }
     }
 
-    function playTone(freq, type, duration, gainValue = 0.06) {
+    function playTone(freq, type, duration, gainValue = 0.05) {
       if (!sfxEnabled) return;
       try {
         initAudio();
@@ -1068,9 +1102,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        // Audio policy or unallowed
-      }
+      } catch (e) {}
     }
 
     function playLaunchChord() {
@@ -1096,34 +1128,12 @@
       });
     }
 
-    /* ==========================================================================
-       REGISTER NOW CLICK HANDLER: "Registration Starting Soon!"
-       ========================================================================== */
-    function triggerRegisterStartingSoon() {
-      const toast = document.getElementById('krevo-toast');
-      const textElem = document.getElementById('krevo-toast-text');
-      if (textElem) {
-        textElem.textContent = 'Registration Starting Soon!';
-      }
-      if (toast) {
-        toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
-        toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        playTone(620, 'sine', 0.25, 0.06);
-        setTimeout(() => {
-          toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
-          toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        }, 4200);
-      }
-    }
-
     function toggleMobileDrawer() {
       const drawer = document.getElementById('mobile-drawer');
       if (drawer) drawer.classList.toggle('hidden');
     }
 
-    /* ==========================================================================
-       CINEMATIC INTRO: LOGOS REVEAL AND SMOOTH FLY TO HEADER SLOTS
-       ========================================================================== */
+    /* Cinematic Opening Intro: Smooth Flight of Logos */
     let introFinished = false;
 
     function runCinematicIntro() {
@@ -1145,9 +1155,9 @@
         if (progressPercent) progressPercent.textContent = pct + '%';
         if (pct >= 100) {
           clearInterval(progressInterval);
-          setTimeout(() => launchLogosFlight(), 300);
+          setTimeout(() => launchLogosFlight(), 280);
         }
-      }, 30);
+      }, 25);
 
       function launchLogosFlight() {
         if (introFinished) return;
@@ -1231,9 +1241,7 @@
       }
     }
 
-    /* ==========================================================================
-       THREE.JS 3D WORLD: LIGHT THEME PARTICLES, CYBER CORE & CAMERA TRAVEL
-       ========================================================================== */
+    /* Three.js 3D Background Engine */
     (function init3DWorld() {
       const container = document.getElementById('webgl-canvas-container');
       if (!container || typeof THREE === 'undefined') return;
@@ -1241,7 +1249,6 @@
       const width = window.innerWidth;
       const height = window.innerHeight;
 
-      // 1. Scene, Camera, WebGLRenderer with Light Fog
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0xf8fafc, 0.012);
 
@@ -1253,8 +1260,7 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.appendChild(renderer.domElement);
 
-      // 2. Lights
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
       scene.add(ambientLight);
 
       const pointLight1 = new THREE.PointLight(0x0284c7, 1.8, 80);
@@ -1265,7 +1271,6 @@
       pointLight2.position.set(-15, -10, 15);
       scene.add(pointLight2);
 
-      // 3. Central Hologram: Clean Saturated Blue/Indigo Core
       const holoGroup = new THREE.Group();
       scene.add(holoGroup);
 
@@ -1274,7 +1279,7 @@
         color: 0x0284c7,
         wireframe: true,
         transparent: true,
-        opacity: 0.40
+        opacity: 0.38
       });
       const icoMesh = new THREE.Mesh(icoGeo, icoMat);
       holoGroup.add(icoMesh);
@@ -1284,35 +1289,35 @@
         color: 0x4f46e5,
         wireframe: true,
         transparent: true,
-        opacity: 0.65
+        opacity: 0.60
       });
       const innerCoreMesh = new THREE.Mesh(innerCoreGeo, innerCoreMat);
       holoGroup.add(innerCoreMesh);
 
       const ring1Geo = new THREE.TorusGeometry(12, 0.06, 16, 100);
-      const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.50 });
+      const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.45 });
       const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
       ring1.rotation.x = Math.PI / 3;
       holoGroup.add(ring1);
 
       const ring2Geo = new THREE.TorusGeometry(14, 0.05, 16, 100);
-      const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.45 });
+      const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.40 });
       const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
       ring2.rotation.y = Math.PI / 4;
       holoGroup.add(ring2);
 
-      // 4. Vibrant Saturated Particles (Easily visible on Light Canvas)
-      const particleCount = 2000;
+      // Saturated particles for crisp view on light background
+      const particleCount = 1800;
       const particleGeo = new THREE.BufferGeometry();
       const pPositions = new Float32Array(particleCount * 3);
       const pColors = new Float32Array(particleCount * 3);
 
       const colorPalette = [
-        new THREE.Color(0x0284c7), // Sapphire Blue
-        new THREE.Color(0x4338ca), // Deep Indigo
-        new THREE.Color(0x7c3aed), // Vivid Purple
-        new THREE.Color(0x059669), // Emerald
-        new THREE.Color(0xd97706)  // Amber
+        new THREE.Color(0x0284c7),
+        new THREE.Color(0x4338ca),
+        new THREE.Color(0x7c3aed),
+        new THREE.Color(0x059669),
+        new THREE.Color(0xd97706)
       ];
 
       for (let i = 0; i < particleCount; i++) {
@@ -1334,7 +1339,7 @@
       particleGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
 
       const particleMat = new THREE.PointsMaterial({
-        size: 0.40,
+        size: 0.42,
         vertexColors: true,
         transparent: true,
         opacity: 0.85
@@ -1343,12 +1348,10 @@
       const particlePoints = new THREE.Points(particleGeo, particleMat);
       scene.add(particlePoints);
 
-      // 5. Light Blueprint Ground Grid
       const gridHelper = new THREE.GridHelper(160, 40, 0x94a3b8, 0xe2e8f0);
       gridHelper.position.y = -18;
       scene.add(gridHelper);
 
-      // 6. Floating Polyhedral Nodes
       const nodesGroup = new THREE.Group();
       scene.add(nodesGroup);
 
@@ -1359,7 +1362,7 @@
       ];
 
       const floatingNodes = [];
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 18; i++) {
         const geo = nodeGeometries[i % nodeGeometries.length];
         const mat = new THREE.MeshBasicMaterial({
           color: colorPalette[i % colorPalette.length],
@@ -1376,12 +1379,11 @@
         nodesGroup.add(mesh);
         floatingNodes.push({
           mesh: mesh,
-          rotSpeedX: (Math.random() - 0.5) * 0.03,
-          rotSpeedY: (Math.random() - 0.5) * 0.03
+          rotSpeedX: (Math.random() - 0.5) * 0.025,
+          rotSpeedY: (Math.random() - 0.5) * 0.025
         });
       }
 
-      // 7. Mouse Parallax
       let mouseX = 0;
       let mouseY = 0;
       let targetMouseX = 0;
@@ -1392,7 +1394,6 @@
         targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
 
-      // 8. Continuous Scroll (Camera Travel)
       let currentScrollProgress = 0;
       let targetScrollProgress = 0;
 
@@ -1413,7 +1414,6 @@
         renderer.setSize(w, h);
       });
 
-      // 9. Master Animation Loop
       const clock = new THREE.Clock();
 
       function animate() {
@@ -1450,9 +1450,7 @@
       animate();
     })();
 
-    /* ==========================================================================
-       SLIDING GLOW & 3D CARD TILT MICRO-INTERACTIONS
-       ========================================================================== */
+    /* Card Glow, Tilt & Scroll Reveal */
     document.addEventListener('DOMContentLoaded', () => {
       const glowCards = document.querySelectorAll('.glow-card');
       glowCards.forEach(card => {
@@ -1468,14 +1466,15 @@
       const tiltCards = document.querySelectorAll('.tilt-card-3d');
       tiltCards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 768) return; // Skip 3D tilt on mobile for smooth performance
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
           const centerX = rect.width / 2;
           const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -6;
-          const rotateY = ((x - centerX) / centerX) * 6;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(6px)`;
         });
 
         card.addEventListener('mouseleave', () => {
@@ -1489,13 +1488,13 @@
           if (entry.isIntersecting) {
             setTimeout(() => {
               entry.target.classList.add('is-revealed');
-            }, (idx % 4) * 80);
+            }, (idx % 3) * 60);
             obs.unobserve(entry.target);
           }
         });
       }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
       });
 
       revealElems.forEach(el => observer.observe(el));
