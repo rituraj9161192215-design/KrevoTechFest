@@ -13,6 +13,10 @@
 
 html,
 body {
+  /* Page starts opacity:0 via the FOUC gate in index.html (.js body) and
+     is revealed by the `app-ready` class once this stylesheet + bundle
+     JS have run — see src/main.ts. */
+  transition: opacity 0.18s ease;
   background-color: #f8fafc;
   color: #0f172a;
   overflow-x: hidden;
@@ -44,6 +48,27 @@ body {
 }
 #webgl-canvas-container canvas {
   display: block;
+}
+
+/* Icon ligatures: clip to a 1em box so the raw words never overflow
+   while the Material Symbols font is still loading (see also the
+   critical CSS in index.html). Font-size stays utility-controlled. */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .krevo-font {

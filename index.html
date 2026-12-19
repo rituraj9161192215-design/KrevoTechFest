@@ -16,6 +16,12 @@
          TypeScript bundle will actually reveal them. -->
     <script>
       document.documentElement.classList.add("js");
+      // FOUC gate failsafe: src/main.ts adds `app-ready` as soon as the
+      // bundle (and therefore the stylesheet) has run. If that somehow
+      // never happens, reveal the page after 3s rather than staying blank.
+      setTimeout(function () {
+        document.documentElement.classList.add("app-ready");
+      }, 3000);
     </script>
 
     <!-- Google Fonts: Space Grotesk, Inter, Material Symbols -->
@@ -26,9 +32,111 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
+
+    <!-- =================================================================== -->
+    <!-- CRITICAL CSS (anti-FOUC): the full stylesheet in src/style.css is  -->
+    <!-- loaded through the Vite JS bundle at the end of <body>, so without -->
+    <!-- this block the browser first paints raw unstyled HTML (raw text,  -->
+    <!-- visible ligature icon names) and only then does the intro appear. -->
+    <!-- These are the few rules needed for a correct FIRST paint; the     -->
+    <!-- bundle stylesheet later provides the rest (duplication is fine).  -->
+    <!-- =================================================================== -->
+    <style>
+      html { background-color: #f8fafc; }
+      body {
+        margin: 0;
+        background-color: #f8fafc;
+        color: #0f172a;
+        font-family: "Inter", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      #cinematic-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+      }
+      #cinematic-intro.intro-departed {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-14px);
+        visibility: hidden;
+      }
+      @keyframes introRise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .intro-rise { animation: introRise 0.55s ease-out both; }
+      #webgl-canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 1;
+      }
+      #webgl-canvas-container canvas { display: block; }
+      /* FOUC GATE: body stays invisible until the JS bundle has run
+         (that's what injects/loads the full stylesheet in dev, and the
+         deferred module in production). Without this, the browser paints
+         raw HTML first — unstyled layout, natural-size images (the DDU
+         logo flash), ligature icon words — then everything pops in.
+         main.ts adds `app-ready` immediately; a 3s failsafe (inline
+         script above) guarantees the page can never stay blank. With JS
+         disabled the `js` class is never set, so no gate applies. */
+      .js body { opacity: 0; }
+      .js.app-ready body { opacity: 1; }
+      body { transition: opacity 0.18s ease; }
+      /* Intro inner guard (failsafe path only): keep logo images at their
+         intended size even before Tailwind utilities arrive. */
+      #cinematic-intro .intro-rise {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 56rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      #cinematic-intro img { height: 4rem; width: auto; object-fit: contain; }
+      @media (min-width: 640px) {
+        #cinematic-intro img { height: 6rem; }
+      }
+      .js .reveal-elem { opacity: 0; transform: translateY(10px); }
+      /* Clip ligature text to a 1em box until the icon font arrives */
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+        width: 1em;
+        height: 1em;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .reveal-elem { opacity: 1; transform: none; }
+        .intro-rise { animation: none; }
+      }
+    </style>
   </head>
 
   <body class="bg-slate-50 text-slate-900 selection:bg-sky-200 selection:text-sky-950">
@@ -66,7 +174,7 @@
 
           <div class="relative p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-amber-500 shadow-[0_10px_35px_rgba(217,119,6,0.2)] flex flex-col items-center">
             <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"
+              src="/images/ddu-logo.png"
               alt="D.D.U. Gorakhpur University"
               class="h-16 sm:h-24 w-auto object-contain"
               decoding="async"
@@ -180,7 +288,7 @@
               <img
                 alt="D.D.U. Gorakhpur University"
                 class="w-full h-full object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"
+                src="/images/ddu-logo.png"
                 decoding="async"
               />
             </div>
@@ -351,7 +459,7 @@
                 <img
                   alt="D.D.U. Gorakhpur University Main Gate"
                   class="w-full h-72 sm:h-96 md:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_"
+                  src="/images/ddu-gate.png"
                   loading="lazy"
                   decoding="async"
                 />
@@ -437,7 +545,7 @@
                     <span>•</span>
                     <a href="tel:+918765803997" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-sky-600">call</span> +91 8765803997</a>
                     <span>•</span>
-                    <a href="mailto:krevo.team@gmail.com" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> krevo.team@gmail.com</a>
+                    <a href="/cdn-cgi/l/email-protection#a2c9d0c7d4cd8cd6c7c3cfe2c5cfc3cbce8cc1cdcf" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> <span class="__cf_email__" data-cfemail="e48f9681928bca90818589a48389858d88ca878b89">[email&#160;protected]</span></a>
                   </div>
                 </div>
                 <a
@@ -495,7 +603,7 @@
                 <img
                   alt="D.D.U. Gorakhpur University"
                   class="w-full h-full object-contain"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60"
+                  src="/images/ddu-logo.png"
                   decoding="async"
                 />
               </div>
@@ -523,7 +631,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
               <span class="material-symbols-outlined text-sky-400 text-base">mail</span>
-              <a href="mailto:krevo.team@gmail.com" class="hover:text-white transition-colors">krevo.team@gmail.com</a>
+              <a href="/cdn-cgi/l/email-protection#8fe4fdeaf9e0a1fbeaeee2cfe8e2eee6e3a1ece0e2" class="hover:text-white transition-colors"><span class="__cf_email__" data-cfemail="513a2334273e7f2534303c11363c30383d7f323e3c">[email&#160;protected]</span></a>
             </div>
           </div>
 
@@ -549,6 +657,7 @@
       </div>
     </footer>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="/src/main.ts"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c7fb7b9e7949b0',t:'MTc5NzY5OTgyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c7fb7b9e7949b0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

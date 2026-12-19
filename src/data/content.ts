@@ -31,9 +31,9 @@ export const LINKS = {
 export const IMAGES = {
   krevoLogo: "/krevo-logo.png",
   dduLogo:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDzxSP3yMc1FkN94cKMwlmdSePOEuO-sDuqsodID8Xk-sF-mxF-L60bxkwfDJpOAeszQb7lhDOiHnqGK9WVGpK6xFbhBoQink5CfNYUGQboXEEYZ_hAzNSwjovoE6TyGyu8yPxrObVxTL05m09lZOnsjqJgkI_JqWS7BaYo1VMew3upOEFR4z6E6I0K2f_tLTVljc_FAQCtFw-r95OPuDRJtndy6lKzsVA8l8DQ-S9Ft_h-hp2Dya60",
+    "/images/ddu-logo.png",
   dduGate:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDql2DqBRWpIGs_dy7aUQXZeLhRSEEitYs0cmqPsdNM-dtsRsE7yStZYuYESqV0RLmEixfBo4GBBVbMmeM-j8Px9opJKcwHRyQIFujoKS7L9KVOXjhv0Af-Jb5yEP-PmBGKz04bVHoi5DbJuJhVZI0ye_QQlFj_avuA-AV6TKQcgyEy22hdBBhk4-wvM6P98viKf0Ax2yk4jFQZPkkPiEFac8SLcn65qThjEKXlnTB-NM4RSJvytBf_",
+    "/images/ddu-gate.png",
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
@@ -134,7 +134,7 @@ export const GUESTS: Guest[] = [
     role: "Honorable Member of Parliament, Gorakhpur",
     bio: "Member of Parliament and cultural icon, supporting youth empowerment, skills development, and scientific exploration for students in Gorakhpur and beyond.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCc2ve5YbNjptN02z84DqdqWpVA3CksdBY2Njqy2igjIfpACffIRtnacC5zmnoEmPv7xvxC0j2Qnod9VfdfN4CglkkJzTFudxPyE-okjzL7s5Nc1uKvEEw5-bepeCmlNdnB8-Ue9Uvhk-lRaUj93JbynbqFrLoT1qvb7s35ayQ4PW2Qq173w4t0QaVBuaystAe-sd96jEmyF2H-wIQWpqjxY0SlBknhxiegpZ-1xErPo-FMSZ6YCLD4",
+      "/images/guest-ravi-kishan.png",
     imageAlt: "Ravi Kishan, Honorable Member of Parliament",
     badge: "Chief Guest",
     badgeClass: "bg-amber-500",
@@ -148,7 +148,7 @@ export const GUESTS: Guest[] = [
     role: "Honorable Vice-Chancellor, D.D.U. Gorakhpur University",
     bio: "Esteemed academician guiding higher education, patronizing student research initiatives, and supporting student innovation at D.D.U. Gorakhpur University.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCqgGK6MlITavq7s-eurtLpD0SmweSrL7WlG3W1amEvFqPQciFY14WLqy7mnR_aBDGWltsv67MNyHfo2-wbzCRMz64mY8WrrHi2d-UqtkKn8m6VRmlxifuLteaTrdrPiWIT-BH6KMgIO9wUa5F5HKaiM_vnYdwCbm9eohxkGXri03LVOXqfble1GfHY-_kLBg5Vmm0vPl3JvxzWABuYjL3h0SGeLKDCDrbkkrDt2FHvWmWGfk9Nf4s-",
+      "/images/guest-kp-singh.png",
     imageAlt: "Prof. K.P. Singh, Honorable Vice-Chancellor",
     badge: "Academic Patron",
     badgeClass: "bg-purple-600",
@@ -162,7 +162,7 @@ export const GUESTS: Guest[] = [
     role: "Managing Director, Bathwal Group of Companies",
     bio: "Prominent industrialist and business mentor, encouraging regional student innovation and practical technical development across Eastern Uttar Pradesh.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDjYL1H7nj4tPoaEKB9Op5Kw_OPQCItLP_pg8-mcKsE-akZM3nYVbP65vfq10YQgkFmVQR7juybwdWdt_u53Vs7eQSDzSrr5TF5aFOSVcLCqzJfKGpVhKu6sv3vpu9UN8T8t5yXjzYmWPS0GaRVEmH6bk1gbwXRHgxZbeTBr0evBQkuG0xfhjjW1TD-noSqQcQg-V40dKiH64NVpVEx-wjP35h7yJXDHVB1d4xgNK403BpT-gTULI0F",
+      "/images/guest-amit-bathwal.png",
     imageAlt: "Amit Bathwal, Managing Director of Bathwal Group of Companies",
     badge: "Industry Keynote",
     badgeClass: "bg-sky-600",

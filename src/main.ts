@@ -18,6 +18,12 @@ import { $ } from "./lib/dom";
  * render content first, then observe/animate it.
  */
 
+// FOUC gate (see critical CSS in index.html): by the time this module body
+// executes, all imports above have been evaluated — including style.css in
+// dev (Vite injects it during import evaluation) — so the full stylesheet
+// is in place. Reveal the page now.
+document.documentElement.classList.add("app-ready");
+
 console.log(
   "%cKREVO TechFest 2026%c\nThis console is intended for authorized developers — please don't paste untrusted code here.",
   "color: #0284c7; font-weight: bold;",
