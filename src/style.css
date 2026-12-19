@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Custom CSS — intentionally minimal now.
+ * The rotating 3D background is back to match the original site (see
+ * src/lib/scene3d.ts); it sits fixed behind everything at z-index 1,
+ * sections use translucent backgrounds and cards are solid, so text
+ * stays readable while the animation shows through around the cards.
+ * See README.md for details.
+ */
+
+html,
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0284c7, #4f46e5, #7c3aed);
+  border-radius: 9999px;
+}
+
+/* Fixed rotating 3D background (original site behaviour) */
+#webgl-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+#webgl-canvas-container canvas {
+  display: block;
+}
+
+.krevo-font {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* --- Scroll reveal: gentle fade + 10px rise, once. No scale, no permanent
+       will-change (the original scaled every block and kept will-change on
+       forever). Elements are only hidden when JS is actually running
+       (`.js` class set by an inline script in index.html), so content
+       stays visible if the bundle fails to load. --- */
+.js .reveal-elem {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.js .reveal-elem.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Optional subtle tilt (only elements with data-tilt="lite", only set
+       from JS on fine-pointer, motion-ok devices). --- */
+.tilt-lite {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+/* --- Mouse spotlight: softer and hover-only. --- */
+.glow-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mouse-x) var(--mouse-y),
+    rgba(2, 132, 199, 0.07),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* --- Intro overlay: sits above everything, fades away once. --- */
+#cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0.5s;
+}
+#cinematic-intro.intro-departed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-14px);
+  visibility: hidden;
+}
+
+/* One gentle entrance for the intro content (plays once, not a loop). */
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.intro-rise {
+  animation: introRise 0.55s ease-out both;
+}
+
+/* --- Marquee: slower than before (24s -> 45s) so it stops competing
+       with the text around it; pauses on hover (kept) and under
+       reduced-motion (new). --- */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 45s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* --- Accessible focus --- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* --- Respect the user's motion preference everywhere --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal-elem {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .intro-rise {
+    animation: none;
+  }
+  .tilt-lite {
+    transition: none;
+    will-change: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
