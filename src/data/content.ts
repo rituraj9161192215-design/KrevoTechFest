@@ -1,4 +1,5 @@
 import type {
+  CountdownConfig,
   Guest,
   MarketplaceCard,
   NavLink,
@@ -36,21 +37,32 @@ export const IMAGES = {
     "/images/ddu-gate.png",
 } as const;
 
+/** Countdown target: 26 November, 9:00 AM IST. Rolls to the next year
+ * automatically if that date has passed (see src/lib/countdown.ts). */
+export const EVENT_COUNTDOWN: CountdownConfig = {
+  month: 11,
+  day: 26,
+  hour: 9,
+  minute: 0,
+  timeZone: "Asia/Kolkata",
+  utcOffset: "+05:30",
+};
+
 export const NAV_LINKS: NavLink[] = [
-  { label: "Nexus", href: "#hero-nexus" },
+  { label: "Home", href: "#hero-nexus" },
   { label: "Marketplace", href: "#innovation-marketplace" },
   { label: "Special Guests", href: "#chief-guests" },
-  { label: "Venue Partner", href: "#venue-partner" },
+  { label: "Venue", href: "#venue-partner" },
   { label: "Community", href: "#social-hub" },
   { label: "Sponsor Us", href: "#sponsor-desk" },
 ];
 
 /** Labels used by the mobile drawer (original page used longer labels there). */
 export const MOBILE_NAV_LINKS: NavLink[] = [
-  { label: "Nexus Overview", href: "#hero-nexus" },
+  { label: "Home", href: "#hero-nexus" },
   { label: "Innovation Marketplace", href: "#innovation-marketplace" },
   { label: "Special Chief Guests", href: "#chief-guests" },
-  { label: "Venue Partner (DDU)", href: "#venue-partner" },
+  { label: "Venue (DDU)", href: "#venue-partner" },
   { label: "Community Network", href: "#social-hub" },
   { label: "Sponsor TechFest", href: "#sponsor-desk" },
 ];

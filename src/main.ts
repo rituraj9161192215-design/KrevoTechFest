@@ -11,6 +11,7 @@ import {
 } from "./lib/interactions";
 import { initBackgroundScene } from "./lib/scene3d";
 import { $ } from "./lib/dom";
+import { initCountdown } from "./lib/countdown";
 
 /**
  * Entry point — replaces the original single <script> blob at the bottom
@@ -44,6 +45,9 @@ initScrollProgress($("#scroll-progress-bar"));
 initReveal();
 initTiltLite();
 initGlowLite();
+
+// 4b. Event countdown (26 Nov, 9:00 AM IST — see EVENT_COUNTDOWN in content.ts).
+initCountdown();
 
 // 5. Fixed fullscreen rotating 3D background behind the whole page
 //    (renders a single still frame if the user prefers reduced motion).

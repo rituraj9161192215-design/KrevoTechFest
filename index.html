@@ -368,7 +368,7 @@
           <div class="reveal-elem flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-8 sm:mb-10 px-2">
             <div class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
               <span aria-hidden="true">🗓️</span>
-              <span class="font-display text-slate-800 font-medium">Event Date: <span class="text-sky-700 font-bold">Announcing Soon</span></span>
+              <span class="font-display text-slate-800 font-medium">Event Date: <span class="text-sky-700 font-bold">26 November · 9:00 AM</span></span>
             </div>
             <div class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
               <span aria-hidden="true">📍</span>
@@ -401,6 +401,33 @@
               <span class="material-symbols-outlined text-lg text-emerald-600">groups</span>
               <span>Join WhatsApp Community</span>
             </a>
+          </div>
+
+          <!-- Event countdown (driven by src/lib/countdown.ts) -->
+          <div id="event-countdown" class="reveal-elem mt-8 sm:mt-10 w-full max-w-md px-4">
+            <p class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-slate-600 mb-3">
+              Countdown to TechFest ·
+              <span id="countdown-target-date" class="text-sky-700">26 November · 9:00 AM IST</span>
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Countdown to KREVO TechFest on 26 November at 9:00 AM IST">
+              <div class="rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm py-3 sm:py-4">
+                <div data-countdown="days" class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600">00</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Days</div>
+              </div>
+              <div class="rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm py-3 sm:py-4">
+                <div data-countdown="hours" class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums text-slate-950">00</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Hours</div>
+              </div>
+              <div class="rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm py-3 sm:py-4">
+                <div data-countdown="minutes" class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums text-slate-950">00</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Minutes</div>
+              </div>
+              <div class="rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm py-3 sm:py-4">
+                <div data-countdown="seconds" class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums text-slate-950">00</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Seconds</div>
+              </div>
+            </div>
+            <p class="sr-only">KREVO TechFest begins on 26 November at 9:00 AM India time.</p>
           </div>
         </div>
       </section>
@@ -547,7 +574,7 @@
                     <span>•</span>
                     <a href="tel:+918765803997" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-sky-600">call</span> +91 8765803997</a>
                     <span>•</span>
-                    <a href="/cdn-cgi/l/email-protection#08637a6d7e67267c6d6965486f65696164266b6765" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> <span class="__cf_email__" data-cfemail="b5dec7d0c3da9bc1d0d4d8f5d2d8d4dcd99bd6dad8">[email&#160;protected]</span></a>
+                    <a href="/cdn-cgi/l/email-protection#254e5740534a0b51404448654248444c490b464a48" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> <span class="__cf_email__" data-cfemail="ea81988f9c85c49e8f8b87aa8d878b8386c4898587">[email&#160;protected]</span></a>
                   </div>
                 </div>
                 <a
@@ -633,7 +660,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
               <span class="material-symbols-outlined text-sky-400 text-base">mail</span>
-              <a href="/cdn-cgi/l/email-protection#452e3720332a6b31202428052228242c296b262a28" class="hover:text-white transition-colors"><span class="__cf_email__" data-cfemail="8de6ffe8fbe2a3f9e8ece0cdeae0ece4e1a3eee2e0">[email&#160;protected]</span></a>
+              <a href="/cdn-cgi/l/email-protection#13786176657c3d6776727e53747e727a7f3d707c7e" class="hover:text-white transition-colors"><span class="__cf_email__" data-cfemail="147f6671627b3a60717579547379757d783a777b79">[email&#160;protected]</span></a>
             </div>
           </div>
 
@@ -643,10 +670,10 @@
               <span>Register on Unstop</span>
               <span class="material-symbols-outlined text-xs">open_in_new</span>
             </a>
-            <a href="#hero-nexus" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">01. Nexus Overview</a>
+            <a href="#hero-nexus" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">01. Home</a>
             <a href="#innovation-marketplace" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">02. Marketplace Architecture</a>
             <a href="#chief-guests" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">03. Keynote Guests &amp; Dignitaries</a>
-            <a href="#venue-partner" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">04. Official Venue Partner</a>
+            <a href="#venue-partner" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">04. Venue</a>
             <a href="#social-hub" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">05. Official Social Media</a>
             <a href="#sponsor-desk" class="text-xs text-slate-400 hover:text-sky-400 py-0.5 transition-colors">06. Sponsor KREVO</a>
           </div>
@@ -660,6 +687,6 @@
     </footer>
 
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="/src/main.ts"></script>
-  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c960155f708fac',t:'MTc5NzcxNDQzMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c960155f708fac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
