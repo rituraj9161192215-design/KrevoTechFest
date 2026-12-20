@@ -368,7 +368,7 @@
           <div class="reveal-elem flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-5 sm:mb-6 px-2">
             <div class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
               <span aria-hidden="true">🗓️</span>
-              <span class="font-display text-slate-800 font-medium">Event Date: <span class="text-sky-700 font-bold">26 November · 9:00 AM</span></span>
+              <span class="font-display text-slate-800 font-medium">Event Date: <span id="event-date-chip" class="text-sky-700 font-bold">26 November · 9:00 AM</span></span>
             </div>
             <div class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm">
               <span aria-hidden="true">📍</span>
@@ -406,10 +406,10 @@
           <!-- Event countdown (driven by src/lib/countdown.ts) -->
           <div id="event-countdown" class="reveal-elem mt-5 sm:mt-6 w-full max-w-lg px-4">
             <p class="font-mono text-[9px] min-[400px]:text-[10px] sm:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap text-slate-600 mb-2">
-              Countdown ·
-              <span id="countdown-target-date" class="text-sky-700">26 November · 9:00 AM IST</span>
+              Registration ends on ·
+              <span id="countdown-target-date" class="text-sky-700">23 December · 11:59 PM IST</span>
             </p>
-            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Countdown to KREVO TechFest on 26 November at 9:00 AM IST">
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Countdown to KREVO TechFest on 23 December at 9:00 AM IST">
               <div class="rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm py-2.5 sm:py-3">
                 <div data-countdown="days" class="font-display text-xl sm:text-2xl font-extrabold tabular-nums text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600">00</div>
                 <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Days</div>
@@ -486,7 +486,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl shadow-md border border-slate-200">
                 <img
-                  alt="D.D.U. Gorakhpur University Main Gate"
+                  alt="IET Gorakhpur, DDU University Main Gate"
                   class="w-full h-72 sm:h-96 md:h-[400px] object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   src="/images/ddu-gate.png"
                   loading="lazy"
@@ -495,23 +495,49 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
                 <div class="absolute bottom-4 left-4 right-4 text-white">
                   <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 font-bold bg-amber-950/60 px-2 py-0.5 rounded">Official Venue Partner</span>
-                  <h4 class="font-display text-lg sm:text-xl font-bold mt-1 text-white">D.D.U. Gorakhpur University</h4>
+                  <h4 class="font-display text-lg sm:text-xl font-bold mt-1 text-white">IET Gorakhpur, DDU University</h4>
                   <p class="font-body text-xs text-slate-200">Civil Lines, Gorakhpur</p>
                 </div>
               </div>
 
               <div class="lg:col-span-7 flex flex-col gap-4">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs uppercase tracking-widest font-bold w-fit border border-amber-300">Official Venue Partner</div>
-                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight">D.D.U. Gorakhpur University Campus</h2>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight">IET Gorakhpur, DDU University</h2>
                 <p class="font-body text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                  Organized and managed by <span class="krevo-font font-bold uppercase text-sky-700">KREVO</span>, this techfest takes place on the campus grounds of D.D.U. Gorakhpur University, serving solely as the event's Official Venue Partner.
+                  Organized and managed by <span class="krevo-font font-bold uppercase text-sky-700">KREVO</span>, this techfest takes place at IET Gorakhpur, DDU University, serving solely as the event's Official Venue Partner.
                 </p>
 
                 <div id="venue-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2"></div>
 
-                <div class="pt-2 flex items-center gap-2 text-xs font-mono text-slate-600 font-semibold">
-                  <span class="material-symbols-outlined text-amber-600 text-lg">location_on</span>
-                  <span>Civil Lines, Gorakhpur, Uttar Pradesh (Venue Partner)</span>
+                <!-- Event info: date (TBA for now) + clickable venue / Google Maps -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-sky-700 text-2xl shrink-0">event</span>
+                    <div>
+                      <h5 class="font-display text-xs font-bold text-slate-900">Event Date</h5>
+                      <p class="font-body text-[11px] text-slate-600 mt-0.5">
+                        <span class="font-display text-sm font-extrabold text-slate-950">TBA</span>
+                        <span>(To Be Announced)</span>
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href="https://www.google.com/maps/place/Institute+of+Engineering+and+Technology,D.D.U.+Gorakhpur/@26.7499034,83.3815963,17z/data=!4m6!3m5!1s0x399145fd4102b6ed:0x7aab27293272b6fd!8m2!3d26.7516375!4d83.3846406!16s%2Fg%2F11syr9vv50?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition-colors flex items-start gap-3 group/v"
+                    aria-label="Open IET Gorakhpur, DDU University in Google Maps"
+                  >
+                    <span class="material-symbols-outlined text-amber-600 text-2xl shrink-0">location_on</span>
+                    <span class="flex-1">
+                      <span class="font-display text-xs font-bold text-slate-900 block">Venue</span>
+                      <span class="font-display text-xs font-bold text-slate-900 block mt-0.5">IET Gorakhpur, DDU University</span>
+                      <span class="text-sky-700 text-[11px] font-bold flex items-center gap-1 mt-1">
+                        Open in Google Maps
+                        <span class="material-symbols-outlined text-xs group-hover/v:translate-x-0.5 transition-transform">open_in_new</span>
+                      </span>
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -574,7 +600,7 @@
                     <span>•</span>
                     <a href="tel:+918765803997" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-sky-600">call</span> +91 8765803997</a>
                     <span>•</span>
-                    <a href="/cdn-cgi/l/email-protection#4a21382f3c25643e2f2b270a2d272b232664292527" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> <span class="__cf_email__" data-cfemail="761d04130019580213171b36111b171f1a5815191b">[email&#160;protected]</span></a>
+                    <a href="/cdn-cgi/l/email-protection#147f6671627b3a60717579547379757d783a777b79" class="hover:text-indigo-600 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-purple-600">mail</span> <span class="__cf_email__" data-cfemail="5b30293e2d34752f3e3a361b3c363a323775383436">[email&#160;protected]</span></a>
                   </div>
                 </div>
                 <a
@@ -660,7 +686,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
               <span class="material-symbols-outlined text-sky-400 text-base">mail</span>
-              <a href="/cdn-cgi/l/email-protection#b3d8c1d6c5dc9dc7d6d2def3d4ded2dadf9dd0dcde" class="hover:text-white transition-colors"><span class="__cf_email__" data-cfemail="42293027342d6c3627232f02252f232b2e6c212d2f">[email&#160;protected]</span></a>
+              <a href="/cdn-cgi/l/email-protection#98f3eafdeef7b6ecfdf9f5d8fff5f9f1f4b6fbf7f5" class="hover:text-white transition-colors"><span class="__cf_email__" data-cfemail="b7dcc5d2c1d899c3d2d6daf7d0dad6dedb99d4d8da">[email&#160;protected]</span></a>
             </div>
           </div>
 
@@ -687,6 +713,6 @@
     </footer>
 
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="/src/main.ts"></script>
-  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce6f95784c92d6',t:'MTc5Nzc2NzQ5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce6f95784c92d6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce835d3851f565',t:'MTc5Nzc2ODMwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce835d3851f565',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

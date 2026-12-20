@@ -54,6 +54,22 @@ function formatTargetDate(target: Date): string {
   return `${formatted.replace(", ", " · ")}`.replace(/\bam\b/i, "AM").replace(/\bpm\b/i, "PM") + " IST";
 }
 
+/** Short form for the hero chip, e.g. "26 November · 9:00 AM" (no year/IST). */
+function formatShortDate(target: Date): string {
+  const formatted = new Intl.DateTimeFormat("en-IN", {
+    timeZone: EVENT_COUNTDOWN.timeZone,
+    day: "numeric",
+    month: "long",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(target);
+  return formatted
+    .replace(", ", " · ")
+    .replace(/\bam\b/i, "AM")
+    .replace(/\bpm\b/i, "PM");
+}
+
 export function initCountdown(root: HTMLElement | null = $("#event-countdown")): void {
   if (!root || root.dataset.initialized === "true") return;
   root.dataset.initialized = "true";
@@ -68,6 +84,12 @@ export function initCountdown(root: HTMLElement | null = $("#event-countdown")):
 
   const dateEl = $("#countdown-target-date", root);
   if (dateEl) dateEl.textContent = formatTargetDate(target);
+
+  // Keep the hero "Event Date" chip in sync with the same config target,
+  // so changing EVENT_COUNTDOWN in content.ts updates every date on the
+  // page from one place.
+  const chipEl = $("#event-date-chip");
+  if (chipEl) chipEl.textContent = formatShortDate(target);
 
   const update = (): void => {
     const diffMs = Math.max(0, target.getTime() - Date.now());
