@@ -26,6 +26,7 @@ npm run preview  # preview the production build
 | `src/lib/intro.ts` | `IntroController` class — progress bar, skip, replay, scroll-lock, reduced-motion shortcut. |
 | `src/lib/audio.ts` | `SoundFX` class — lazy Web Audio tones + the SFX toggle button. |
 | `src/lib/scene3d.ts` | `initBackgroundScene()` — the fixed fullscreen rotating Three.js background (faithful port of the original `init3DWorld()`), with full dispose. |
+| `src/lib/countdown.ts` | Event countdown timer (26 Nov 9 AM IST, rolls to next year if passed). |
 | `src/lib/interactions.ts` | Scroll progress, reveal-on-scroll, lite tilt, mouse glow, mobile drawer. |
 | `src/lib/dom.ts` | Typed `$` / `$$` helpers, `clamp`, `lerp`, `prefersReducedMotion()`, `esc()`. |
 | `src/style.css` | Tailwind directives + the small amount of custom CSS that remains. |

@@ -78,3 +78,17 @@ export interface SponsorChannel {
   ctaClass: string;
   ctaIcon: string;
 }
+
+export interface CountdownConfig {
+  /** 1-12 */
+  month: number;
+  /** Day of month */
+  day: number;
+  /** Hour in 24h time, in the event timezone */
+  hour: number;
+  minute: number;
+  /** IANA timezone name, e.g. "Asia/Kolkata" */
+  timeZone: string;
+  /** UTC offset for building the target instant, e.g. "+05:30" for IST */
+  utcOffset: string;
+}

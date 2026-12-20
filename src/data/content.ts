@@ -1,4 +1,5 @@
 import type {
+  CountdownConfig,
   Guest,
   MarketplaceCard,
   NavLink,
@@ -35,6 +36,17 @@ export const IMAGES = {
   dduGate:
     "/images/ddu-gate.png",
 } as const;
+
+/** Countdown target: 26 November, 9:00 AM IST. Rolls to the next year
+ * automatically if that date has passed (see src/lib/countdown.ts). */
+export const EVENT_COUNTDOWN: CountdownConfig = {
+  month: 11,
+  day: 26,
+  hour: 9,
+  minute: 0,
+  timeZone: "Asia/Kolkata",
+  utcOffset: "+05:30",
+};
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "#hero-nexus" },
