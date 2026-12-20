@@ -4,7 +4,7 @@ import type { SoundFX } from "./audio";
 /**
  * Cinematic intro overlay — calm version of the original fly-in.
  *
- * What changed vs. the original (this was the biggest source of "clutter"):
+ * What changed vs. the original :
  *  - No logos flying across the screen over the header/text any more. The
  *    overlay simply fades/slides away once; the header logos were always
  *    underneath, so nothing needs to travel.
@@ -59,6 +59,10 @@ export class IntroController {
   replay(): void {
     if (!this.root || this.running) return;
     this.finished = false;
+    // finish() sets inline `display: none` after the fade — without
+    // clearing it here, the replayed intro stays invisible (only the
+    // launch chord was audible). Restore the flex layout from CSS.
+    this.root.style.display = "";
     this.root.classList.remove("intro-departed");
     this.root.setAttribute("aria-hidden", "false");
     if (this.fill) this.fill.style.width = "0%";
@@ -106,9 +110,13 @@ export class IntroController {
         this.root.style.display = "none";
       } else {
         this.root.classList.add("intro-departed");
-        // Remove from tab order / layout after the fade completes.
+        // Remove from tab order / layout after the fade completes — but
+        // only if the intro hasn't been replayed in the meantime (a replay
+        // within this window would otherwise get hidden mid-animation).
         window.setTimeout(() => {
-          this.root!.style.display = "none";
+          if (this.finished && this.root!.classList.contains("intro-departed")) {
+            this.root!.style.display = "none";
+          }
         }, 550);
       }
     }
