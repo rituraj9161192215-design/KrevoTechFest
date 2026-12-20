@@ -46,10 +46,10 @@ export const IMAGES = {
 /** Countdown target: 26 November, 9:00 AM IST. Rolls to the next year
  * automatically if that date has passed (see src/lib/countdown.ts). */
 export const EVENT_COUNTDOWN: CountdownConfig = {
-  month: 11,
-  day: 26,
-  hour: 9,
-  minute: 0,
+  month: 12,
+  day: 23,
+  hour: 23,
+  minute: 59,
   timeZone: "Asia/Kolkata",
   utcOffset: "+05:30",
 };
