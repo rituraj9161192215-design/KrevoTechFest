@@ -37,20 +37,20 @@ export const IMAGES = {
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Nexus", href: "#hero-nexus" },
+  { label: "Home", href: "#hero-nexus" },
   { label: "Marketplace", href: "#innovation-marketplace" },
   { label: "Special Guests", href: "#chief-guests" },
-  { label: "Venue Partner", href: "#venue-partner" },
+  { label: "Venue", href: "#venue-partner" },
   { label: "Community", href: "#social-hub" },
   { label: "Sponsor Us", href: "#sponsor-desk" },
 ];
 
 /** Labels used by the mobile drawer (original page used longer labels there). */
 export const MOBILE_NAV_LINKS: NavLink[] = [
-  { label: "Nexus Overview", href: "#hero-nexus" },
+  { label: "Home", href: "#hero-nexus" },
   { label: "Innovation Marketplace", href: "#innovation-marketplace" },
   { label: "Special Chief Guests", href: "#chief-guests" },
-  { label: "Venue Partner (DDU)", href: "#venue-partner" },
+  { label: "Venue (DDU)", href: "#venue-partner" },
   { label: "Community Network", href: "#social-hub" },
   { label: "Sponsor TechFest", href: "#sponsor-desk" },
 ];
