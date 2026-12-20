@@ -17,14 +17,20 @@ import type {
  * ---------------------------------------------------------------------------
  */
 
+/** Assembled at runtime: some proxies rewrite literal addresses in served
+ * HTML/JS to "[email protected]". The full address therefore never appears
+ * as one literal in served code — static spots in index.html use split
+ * text fragments + a small inline script instead (see index.html). */
+export const EMAIL_ADDRESS: string = ["krevo.team", "gmail.com"].join("@");
+
 export const LINKS = {
   unstop:
     "https://unstop.com/competitions/krevo-techfest-biggest-techfest-of-gorakhpur-deen-dayal-upadhyaya-gorakhpur-university-1831611",
   whatsappCommunity:
     "https://chat.whatsapp.com/KJTHNV2FKCgFRQ7WRBBg92?s=cl&p=a&iam=2",
   whatsappDirect: "https://wa.me/message/2YHSORAX5J4TB1",
-  email: "mailto:krevo.team@gmail.com",
-  emailDisplay: "krevo.team@gmail.com",
+  email: `mailto:${EMAIL_ADDRESS}`,
+  emailDisplay: EMAIL_ADDRESS,
   phone: "tel:+918765803997",
   phoneDisplay: "+91 8765803997",
 } as const;
@@ -40,10 +46,10 @@ export const IMAGES = {
 /** Countdown target: 26 November, 9:00 AM IST. Rolls to the next year
  * automatically if that date has passed (see src/lib/countdown.ts). */
 export const EVENT_COUNTDOWN: CountdownConfig = {
-  month: 12,
-  day: 23,
-  hour: 23,
-  minute: 59,
+  month: 11,
+  day: 26,
+  hour: 9,
+  minute: 0,
   timeZone: "Asia/Kolkata",
   utcOffset: "+05:30",
 };
